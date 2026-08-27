@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTheme } from '../contexts/ThemeContext'
 import { useLanguage } from '../contexts/LanguageContext'
+import Logo from './Logo'
 
 const SECTIONS = ['home', 'about', 'cv', 'experience', 'skills', 'portfolio', 'contact'] as const
 
@@ -49,9 +50,11 @@ export default function Nav() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <button
           onClick={() => handleNavClick('home')}
-          className="font-serif-jp text-lg font-semibold tracking-wide text-sakura-600 dark:text-sakura-500"
+          aria-label="Kevin Kai — home"
+          className="group flex items-center gap-2 font-serif-jp text-lg font-semibold tracking-wide text-sakura-600 dark:text-sakura-500"
         >
-          桜 Kevin Kai
+          <Logo className="h-7 w-7 shrink-0 transition-transform duration-500 ease-out group-hover:rotate-[72deg] group-hover:scale-110" />
+          Kevin Kai
         </button>
 
         <ul className="hidden items-center gap-1 lg:flex">

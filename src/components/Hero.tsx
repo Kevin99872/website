@@ -18,7 +18,7 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage:
-            "url('/images/hero-bg.jpg'), radial-gradient(circle at 30% 20%, var(--color-sakura-100), transparent 55%), radial-gradient(circle at 75% 70%, var(--color-sakura-200), transparent 50%), linear-gradient(180deg, var(--color-bg-soft), var(--color-bg))",
+            `url('${import.meta.env.BASE_URL}images/hero-bg.jpg'), radial-gradient(circle at 30% 20%, var(--color-sakura-100), transparent 55%), radial-gradient(circle at 75% 70%, var(--color-sakura-200), transparent 50%), linear-gradient(180deg, var(--color-bg-soft), var(--color-bg))`,
         }}
       />
       <div className="absolute inset-0 bg-black/20" />
