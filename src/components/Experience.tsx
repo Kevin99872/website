@@ -69,6 +69,25 @@ export default function Experience() {
             </div>
           </div>
         </div>
+
+        <div className="mt-6 rounded-2xl border border-border bg-surface p-6 shadow-sm">
+          <h3 className="font-serif-jp text-lg font-semibold text-sakura-600">
+            {t.experience.papersTitle}
+          </h3>
+          {t.experience.papers.length === 0 ? (
+            <p className="mt-4 text-sm text-text-muted">{t.experience.papersEmpty}</p>
+          ) : (
+            <ul className="mt-4 space-y-4">
+              {t.experience.papers.map((p) => (
+                <li key={p.title} className="border-l-2 border-sakura-200 pl-4">
+                  <p className="text-xs font-medium text-text-muted">{p.date}</p>
+                  <p className="font-medium text-text">{p.title}</p>
+                  <p className="text-sm text-text-muted">{p.venue}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   )

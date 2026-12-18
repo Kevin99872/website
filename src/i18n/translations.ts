@@ -1,5 +1,11 @@
 export type Lang = 'zh' | 'en'
 
+export type Paper = {
+  date: string
+  title: string
+  venue: string
+}
+
 export const translations = {
   zh: {
     nav: {
@@ -66,12 +72,19 @@ export const translations = {
         { date: '2023.03', name: '電腦硬體裝修 乙級 技術士證' },
         { date: '2022.06', name: '電腦硬體裝修 丙級 技術士證' },
       ],
+      papersTitle: '論文列表',
+      papers: [{date:'2026.12',title:'IMP2026 第31屆國際資訊管理學術研討會',venue:'基於多架構模型於中文多分類情緒資料集分析整合方法'},] as Paper[],
       competitionsTitle: '競賽獲獎',
       competitions: [
         { date: '2024', name: '全國高中職技藝競賽・軟體設計組 得獎' },
         { date: '2021', name: '全國國中技藝競賽・資訊科 得獎' },
         {date:'2026',name:"全國分區技藝競賽・09商務程式設計 參加"},
+        {date:'2026',name:"IMP2026 第31屆國際資訊管理學術研討會 首屆振鋒AI數位信任專題獎 參加"},
+        {date:'2026',name:"雲科AI賽車競賽 第十名"},
+        
       ],
+      
+
       items: [
         {
           period: '2024.12',
@@ -331,6 +344,9 @@ export const translations = {
         { date: '2023.03', name: 'National Technician Certificate — Computer Hardware (Grade B)' },
         { date: '2022.06', name: 'National Technician Certificate — Computer Hardware (Grade C)' },
       ],
+      papersTitle: 'Publications',
+      papersEmpty: 'Publication list coming soon.',
+      papers: [] as Paper[],
       competitionsTitle: 'Competition Awards',
       competitions: [
         { date: '2024', name: 'National Senior High Skills Competition — Software Design, Award Winner' },
