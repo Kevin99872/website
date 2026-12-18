@@ -73,7 +73,9 @@ export const translations = {
         { date: '2022.06', name: '電腦硬體裝修 丙級 技術士證' },
       ],
       papersTitle: '論文列表',
-      papers: [{date:'2026.12',title:'IMP2026 第31屆國際資訊管理學術研討會',venue:'基於多架構模型於中文多分類情緒資料集分析整合方法'},] as Paper[],
+      papers: [
+        { date: '2026.12', title: '基於多架構模型於中文多分類情緒資料集分析整合方法', venue: 'IMP2026 第31屆國際資訊管理學術研討會' },
+      ] as Paper[],
       competitionsTitle: '競賽獲獎',
       competitions: [
         { date: '2024', name: '全國高中職技藝競賽・軟體設計組 得獎' },
@@ -345,13 +347,16 @@ export const translations = {
         { date: '2022.06', name: 'National Technician Certificate — Computer Hardware (Grade C)' },
       ],
       papersTitle: 'Publications',
-      papersEmpty: 'Publication list coming soon.',
-      papers: [] as Paper[],
+      papers: [
+        { date: '2026.12', title: '基於多架構模型於中文多分類情緒資料集分析整合方法', venue: 'IMP2026 — The 31st International Conference on Information Management' },
+      ] as Paper[],
       competitionsTitle: 'Competition Awards',
       competitions: [
         { date: '2024', name: 'National Senior High Skills Competition — Software Design, Award Winner' },
         { date: '2021', name: 'National Junior High Skills Competition — Information Technology, Award Winner' },
         {date:'2026',name:"National Regional Skills Competition — 09 Business Programming, Participant"},
+        {date:'2026',name:"IMP2026, 31st International Conference on Information Management — 1st Zhenfeng AI Digital Trust Project Award, Participant"},
+        {date:'2026',name:"YunTech AI Racing Competition — 10th Place"},
         
       ],
       items: [
