@@ -10,16 +10,28 @@ export default function About() {
         <SectionHeading title={t.about.title} jp={t.about.jp} />
 
         <div className="rounded-3xl border border-border bg-surface p-8 shadow-sm sm:p-10">
-          <p className="font-serif-jp text-lg italic leading-relaxed text-sakura-600 sm:text-xl">
-            "{t.about.quote}"
-          </p>
+          <div className="flex flex-col items-center gap-8 md:flex-row md:items-start">
+            <img
+              src={`${import.meta.env.BASE_URL}images/avatar.webp`}
+              alt="Kevin Kai"
+              width={706}
+              height={807}
+              className="aspect-[4/5] w-48 shrink-0 rounded-3xl border-4 border-sakura-100 object-cover object-top shadow-lg shadow-sakura-500/20 md:w-56"
+            />
 
-          <div className="mt-6 space-y-4">
-            {t.about.paragraphs.map((p, i) => (
-              <p key={i} className="leading-relaxed text-text-muted">
-                {p}
+            <div className="min-w-0">
+              <p className="font-serif-jp text-lg italic leading-relaxed text-sakura-600 sm:text-xl">
+                "{t.about.quote}"
               </p>
-            ))}
+
+              <div className="mt-6 space-y-4">
+                {t.about.paragraphs.map((p, i) => (
+                  <p key={i} className="leading-relaxed text-text-muted">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">

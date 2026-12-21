@@ -37,6 +37,7 @@ export const translations = {
         '目前就讀國立雲林科技大學資訊管理系，主修人工智慧專長，同時在實驗室進行機器學習與資料分析相關研究。',
         '在就學階段中，已經累積了多項證照與競賽獲獎經驗，並且在專案管理與團隊合作上也有一定的實戰經驗。',
         '在接案市場中已經完成超過200+案例,單案件價位高達10萬元左右,累積了豐富的軟體開發與硬體維修經驗，並且在專案管理與團隊合作上也有一定的實戰經驗。',
+        '秉持著萬物能用就用不浪費,只要有維修機會都會嘗試進行設備維修物盡其用以此達到環保及高資源利用率,並且在維修過程中也能學習到更多的知識與技能。',
         '在實驗室中，參與了多個研究項目，並在其中發揮了重要的作用，包括資料分析、模型開發和專案管理等。',
         '在學習過程中，積極參與各種活動和項目，不斷提升自己的專業能力和團隊合作精神。',
         '在個人發展上，不斷追求新的挑戰和學習機會，以提升自己的綜合能力。',
@@ -45,7 +46,7 @@ export const translations = {
       traitsTitle: '性格關鍵字',
       traits: ['和善', '溫柔', '有勇氣', '機會主義', '高度專注','高領導風度'],
       levelLabel: '自我評價',
-      level: '中階（Medium）',
+      level: '中階（Medium）-資深(Senior)之間',
     },
     cv: {
       title: 'CV',
@@ -59,12 +60,13 @@ export const translations = {
     experience: {
       title: '經歷背景',
       jp: '経歴',
-      desc: '從國中到大學實驗室，從接案到校外合作專案的完整歷程。',
+      desc: '從國中到大學實驗室，從接案到校外合作逐漸提升的技能歷程。',
       educationTitle: '學歷',
       education: [
-        { period: '2024 — 至今', school: '國立雲林科技大學', desc: '資訊管理系・人工智慧技優專班' },
-        { period: '2021 — 2024', school: '公立鶯歌工商', desc: '資訊科' },
+        { period: '2024.09 — 至今', school: '國立雲林科技大學', desc: '資訊管理系・AI 技優專班（預計 2028.06 畢業）' },
+        { period: '2021.09 — 2024.06', school: '新北市立鶯歌工商', desc: '資訊科・菁英班（職業類）' },
         { period: '2018 — 2021', school: '市立鶯歌國中', desc: '一般學科' },
+        { period: '2012 — 2018', school: '公立昌福國小', desc: '國小' },
       ],
       certificationsTitle: '證照',
       certifications: [
@@ -78,16 +80,67 @@ export const translations = {
       ] as Paper[],
       competitionsTitle: '競賽獲獎',
       competitions: [
-        { date: '2024', name: '全國高中職技藝競賽・軟體設計組 得獎' },
-        { date: '2021', name: '全國國中技藝競賽・資訊科 得獎' },
         {date:'2026',name:"全國分區技藝競賽・09商務程式設計 參加"},
         {date:'2026',name:"IMP2026 第31屆國際資訊管理學術研討會 首屆振鋒AI數位信任專題獎 參加"},
         {date:'2026',name:"雲科AI賽車競賽 第十名"},
-        
+        { date: '2024', name: '全國高中職技藝競賽・電腦軟體設計 第 18 名（優勝）' },
+        { date: '2021', name: '全國國中技藝競賽・資訊科 得獎' },
       ],
-      
-
       items: [
+        {
+          period: '2026.12',
+          title: 'ICPC 國際電腦程式設計競賽 工讀生',
+          org: '工作',
+          desc: '進行場務相關協助工作，協助比賽順利進行。',
+        },
+        {
+          period: '2026.12',
+          title: '手機筆電相關設備更換電池及升級硬體',
+          org: '個人興趣',
+          desc: '進行手機筆電相關設備更換電池及升級硬體，並使其獲得更長的使用期限。',
+        },
+        {
+          period: '2026.10',
+          title: 'CRM系統製作&長期維護',
+          org: '外包接案',
+          desc: '為客戶製作CRM系統，並提供長期維護服務,其中包含架構設計,資料庫設計,以及使用者介面設計等等相關功能開發及專業級維護。',
+        },
+        {
+          period: '2026.09',
+          title: '3D列印機樣品製作維修相關業務',
+          org: '個人興趣',
+          desc: '購置3D列印機，並進行樣品製作與維修相關業務，等等相關服務進行專題製作級樣品打樣等等IoT相關技能。',
+        },
+        {
+          period: '2026.05',
+          title: 'EZCS - AI 智能程式考照練習系統',
+          org: '個人專案',
+          desc: '系統設計與開發至落地,使用C#與.NET Framework等語言組合開發,整合資料庫與使用者介面,提供考照練習與模擬測驗功能,從AI問達到高度可擴展性題庫,並提供即時成績分析與報告生成。',
+        },
+        {
+          period: '2026.05',
+          title: 'AI 職缺篩選器',
+          org: '個人專案',
+          desc: '透過104自動化抓取爬蟲及AI模型分析，篩選出最適合的職缺，並提供自動化履歷投遞功能。',
+        },
+        {
+          period: '2026.05',
+          title: 'EZMCP - 簡易搭建屬於你的MCP',
+          org: '個人專案',
+          desc: '讓使用者可以透過UI/CLI快速搭建屬於自己的MCP,並且提供自動化安裝與設定功能,讓使用者可以快速上手。',
+        },
+        {
+          period: '2026.04',
+          title: 'KVIST-----虛擬聲卡卡拉OK',
+          org: '個人專案',
+          desc: '專案製作與開發，使用 C# 與 .NET Framework 開發虛擬聲卡軟體，並整合音效處理與卡拉OK功能。',
+        },
+        {
+          period: '2026.03 — 至今',
+          title: '產學專案Leader',
+          org: '國立雲林科技大學',
+          desc: '負責專案管理及人員調配,透過彈性分析讓組員做最適合自己的工作,必要時會給予建議及協助,並且負責專案進度控管,確保專案能夠按時完成。',
+        },
         {
           period: '2024.12',
           title: 'AI 建模與數據分析',
@@ -119,10 +172,16 @@ export const translations = {
           desc: '協助國中生自學 Python，並成功取得 TQC Python3 證照。',
         },
         {
-          period: '2023 — 至今',
+          period: '2023.09 — 至今',
           title: '實驗室專題生',
           org: '國立雲林科技大學',
-          desc: '投入人工智慧、機器學習、資料分析、軟體開發、專案管理與團隊合作相關研究。',
+          desc: '投入人工智慧、機器學習、資料分析、軟體開發、專案管理與團隊合作相關研究；參與產學合作案，以 TensorFlow / PyTorch 建構 AI 智慧銷售預測系統，協助廠商選型 AI 模型並整合至既有商業流程，同時維運大型資料處理系統。',
+        },
+        {
+          period: '2023 — 至今',
+          title: '實驗室行政核銷助理',
+          org: '國立雲林科技大學',
+          desc: '負責幫忙進行實驗室的各項行政流程,並處理校務形成與實驗室內部所需的行政流程(核銷,購置設備,專案申請等)。',
         },
         {
           period: '2023.04',
@@ -137,40 +196,16 @@ export const translations = {
           desc: '為既有系統擴充串接第三方 API 服務。',
         },
         {
-          period: '2021 — 至今',
-          title: '接案／自由工作者',
-          org: 'Freelance',
-          desc: '長期承接各類軟體開發與硬體維修委託案件。',
-        },
-        {
           period: '2021.07',
           title: '智慧倉儲管理系統',
-          org: '個人專案',
-          desc: '系統設計與開發，並初次使用 Git 進行版本控制與專案管理。',
+          org: '首件外包案',
+          desc: '高職時期的首件外包委案，使用 C# .NET Framework 與 SQL Server 進行系統設計與開發，並初次導入 Git 進行版本控制與專案管理。',
         },
         {
-          period: '2026.03 — 至今',
-          title: '產學專案Leader',
-          org: '國立雲林科技大學',
-          desc: '負責專案管理及人員調配,透過彈性分析讓組員做最適合自己的工作,必要時會給予建議及協助,並且負責專案進度控管,確保專案能夠按時完成。',
-        },
-        {
-          period: '2026.04',
-          title: 'KVIST-----虛擬聲卡卡拉OK',
-          org: '個人專案',
-          desc: '專案製作與開發，使用 C# 與 .NET Framework 開發虛擬聲卡軟體，並整合音效處理與卡拉OK功能。',
-        },
-        {
-          period: '2026.05',
-          title: 'AI智慧考照系統',
-          org: '個人專案',
-          desc: '系統設計與開發至落地,使用C#與.NET Framework等語言組合開發,整合資料庫與使用者介面,提供考照練習與模擬測驗功能,從AI問達到高度可擴展性題庫,並提供即時成績分析與報告生成。',
-        },
-        {
-          period: '2026.05',
-          title: 'AI 職缺篩選器',
-          org: '個人專案',
-          desc: '透過104自動化抓取爬蟲及AI模型分析，篩選出最適合的職缺，並提供自動化履歷投遞功能。',
+          period: '2021.01 — 至今',
+          title: '接案／自由工作者',
+          org: 'Freelance',
+          desc: '長期承接各類軟體開發與硬體維修委託案件，涵蓋 AI 模型與大數據分析、前端網站與 REST API 串接、電腦硬體維修組裝與系統優化。',
         },
       ],
     },
@@ -189,6 +224,8 @@ export const translations = {
             { name: 'Java', level: 80 },
             { name: 'C / C++', level: 75 },
             { name: 'HTML / CSS', level: 85 },
+            { name: 'Go', level: 85 },
+            { name: 'Rust', level: 70 },
           ],
         },
         {
@@ -205,6 +242,7 @@ export const translations = {
           items: [
             { name: 'ASP.NET', level: 75 },
             { name: '.NET Framework', level: 75 },
+            { name: 'REST API 設計與串接', level: 75 },
           ],
         },
         {
@@ -212,6 +250,8 @@ export const translations = {
           jp: 'データベース',
           items: [
             { name: 'SQL', level: 75 },
+            { name: 'SQL Server', level: 75 },
+            { name: 'MySQL', level: 70 },
             { name: 'MongoDB', level: 60 },
             { name: 'Redis', level: 55 },
           ],
@@ -222,6 +262,7 @@ export const translations = {
           items: [
             { name: 'TensorFlow', level: 80 },
             { name: 'PyTorch', level: 80 },
+            { name: 'scikit-learn', level: 70 },
             { name: 'Machine Learning', level: 68 },
             { name: '資料分析', level: 70 },
           ],
@@ -232,12 +273,17 @@ export const translations = {
           items: [
             { name: 'Git', level: 80 },
             { name: 'Linux', level: 70 },
+            { name: 'Docker', level: 65 },
+            { name: '3D列印', level: 70 },
+            { name: 'IoT', level: 65 },
+            { name: 'Arduino', level: 65 },
+            { name: '電路焊接&維修', level: 70 },
+            { name: '手機維修', level: 85 },
             { name: '硬體組裝維修', level: 82 },
             { name: '網路建置', level: 65 },
             { name: '專案管理', level: 70 },
           ],
         },
-        
       ],
     },
     portfolio: {
@@ -333,12 +379,13 @@ export const translations = {
     experience: {
       title: 'Experience & Background',
       jp: '経歴',
-      desc: 'From junior high to university lab, from freelance gigs to external collaborations.',
+      desc: 'A journey of growing skills — from junior high to the university lab, from freelance work to external collaborations.',
       educationTitle: 'Education',
       education: [
-        { period: '2024 — Present', school: 'National Yunlin University of Science and Technology', desc: 'Information Management · AI Specialization' },
-        { period: '2021 — 2024', school: 'Yingge Public Vocational High School', desc: 'Information Technology' },
+        { period: '2024.09 — Present', school: 'National Yunlin University of Science and Technology', desc: 'Information Management · AI Technology Excellence Program (expected graduation June 2028)' },
+        { period: '2021.09 — 2024.06', school: 'Yingge Industrial and Commercial High School', desc: 'Information Technology · Elite Track (Vocational)' },
         { period: '2018 — 2021', school: 'Yingge Municipal Junior High School', desc: 'General Track' },
+        { period: '2012 — 2018', school: 'Changfu Public Elementary School', desc: 'Elementary School' },
       ],
       certificationsTitle: 'Certifications',
       certifications: [
@@ -352,14 +399,67 @@ export const translations = {
       ] as Paper[],
       competitionsTitle: 'Competition Awards',
       competitions: [
-        { date: '2024', name: 'National Senior High Skills Competition — Software Design, Award Winner' },
-        { date: '2021', name: 'National Junior High Skills Competition — Information Technology, Award Winner' },
         {date:'2026',name:"National Regional Skills Competition — 09 Business Programming, Participant"},
         {date:'2026',name:"IMP2026, 31st International Conference on Information Management — 1st Zhenfeng AI Digital Trust Project Award, Participant"},
         {date:'2026',name:"YunTech AI Racing Competition — 10th Place"},
-        
+        { date: '2024', name: 'National Senior High Skills Competition — Computer Software Design, 18th Place (Winner)' },
+        { date: '2021', name: 'National Junior High Skills Competition — Information Technology, Award Winner' },
       ],
       items: [
+        {
+          period: '2026.12',
+          title: 'ICPC International Collegiate Programming Contest — Part-time Staff',
+          org: 'Work',
+          desc: 'Assisted with on-site venue operations to help the contest run smoothly.',
+        },
+        {
+          period: '2026.12',
+          title: 'Phone & Laptop Battery Replacement and Hardware Upgrades',
+          org: 'Personal Interest',
+          desc: 'Replaced batteries and upgraded hardware on phones and laptops to extend their useful life.',
+        },
+        {
+          period: '2026.10',
+          title: 'CRM System Development & Long-term Maintenance',
+          org: 'Outsourced Freelance Project',
+          desc: 'Built a CRM system for a client and provided long-term maintenance, covering architecture design, database design, user interface design, and professional-grade upkeep.',
+        },
+        {
+          period: '2026.09',
+          title: '3D Printer Prototyping & Repair Services',
+          org: 'Personal Interest',
+          desc: 'Purchased a 3D printer and took on prototyping and repair work, producing project-grade prototype samples and building IoT-related skills.',
+        },
+        {
+          period: '2026.05',
+          title: 'EZCS - AI-Powered Programming Certification Practice System',
+          org: 'Personal Project',
+          desc: 'Designed and developed a system using C# and .NET Framework, integrating database and user interface, providing exam practice and simulation features, with AI-driven question bank and real-time performance analysis.',
+        },
+        {
+          period: '2026.05',
+          title: 'AI Job Filter',
+          org: 'Personal Project',
+          desc: 'Automated job filtering using 104 job portal scraping and AI model analysis, providing automated resume submission functionality.',
+        },
+        {
+          period: '2026.05',
+          title: 'EZMCP - Build Your Own MCP with Ease',
+          org: 'Personal Project',
+          desc: 'Lets users quickly set up their own MCP through a UI or CLI, with automated installation and configuration so they can get started right away.',
+        },
+        {
+          period: '2026.04',
+          title: 'KVIST----- Virtual Sound Card Karaoke',
+          org: 'Personal Project',
+          desc: 'Designed and developed a virtual sound card software using C# and .NET Framework, integrating audio processing and karaoke features.',
+        },
+        {
+          period: '2026.03 — Present',
+          title: 'Industry-Academia Project Leader',
+          org: 'National Yunlin University of Science and Technology',
+          desc: 'Responsible for project management and personnel allocation, analyzing tasks to assign the most suitable work to team members, providing guidance and assistance when necessary, and ensuring project progress is on track for timely completion.',
+        },
         {
           period: '2024.12',
           title: 'AI Modeling & Data Analysis',
@@ -391,10 +491,16 @@ export const translations = {
           desc: 'Helped a junior high student learn Python and pass the TQC Python3 certification.',
         },
         {
-          period: '2023 — Present',
+          period: '2023.09 — Present',
           title: 'Lab Research Student',
           org: 'NYUST',
-          desc: 'Research in AI, machine learning, data analysis, software development, project management and teamwork.',
+          desc: 'Research in AI, machine learning, data analysis, software development, project management and teamwork. Joined industry-academia projects building an AI sales forecasting system with TensorFlow / PyTorch, helped partners select AI models and integrate them into existing business workflows, and maintained large-scale data processing systems.',
+        },
+        {
+          period: '2023 — Present',
+          title: 'Lab Administrative & Reimbursement Assistant',
+          org: 'NYUST',
+          desc: 'Assisting with the lab\'s administrative workflows, including university-level procedures and internal processes such as expense reimbursement, equipment purchasing, and project applications.',
         },
         {
           period: '2023.04',
@@ -409,40 +515,16 @@ export const translations = {
           desc: 'Extended an existing system by integrating third-party API services.',
         },
         {
-          period: '2021 — Present',
-          title: 'Freelancer',
-          org: 'Freelance',
-          desc: 'Long-term freelance software development and hardware repair work.',
-        },
-        {
           period: '2021.07',
           title: 'Intelligent Warehouse Management System',
-          org: 'Personal Project',
-          desc: 'Designed and built the system, using Git for version control for the first time.',
-        },
-         {
-          period: '2026.03 — Now',
-          title: 'Industry-Academia Project Leader',
-          org: 'National Yunlin University of Science and Technology',
-          desc: 'Responsible for project management and personnel allocation, analyzing tasks to assign the most suitable work to team members, providing guidance and assistance when necessary, and ensuring project progress is on track for timely completion.',
+          org: 'First Freelance Commission',
+          desc: 'My first freelance commission, built during high school with C# .NET Framework and SQL Server; also introduced Git for version control and project management for the first time.',
         },
         {
-          period: '2026.04',
-          title: 'KVIST----- Virtual Sound Card Karaoke',
-          org: 'Personal Project',
-          desc: 'Designed and developed a virtual sound card software using C# and .NET Framework, integrating audio processing and karaoke features.',
-        },
-        {
-          period: '2026.05',
-          title: 'AI Intelligent Exam Preparation System',
-          org: 'Personal Project',
-          desc: 'Designed and developed a system using C# and .NET Framework, integrating database and user interface, providing exam practice and simulation features, with AI-driven question bank and real-time performance analysis.',
-        },
-        {
-          period: '2026.05',
-          title: 'AI Job Filter',
-          org: 'Personal Project',
-          desc: 'Automated job filtering using 104 job portal scraping and AI model analysis, providing automated resume submission functionality.',
+          period: '2021.01 — Present',
+          title: 'Freelancer',
+          org: 'Freelance',
+          desc: 'Long-term freelance software development and hardware repair work, covering AI modeling and data analysis, front-end websites and REST API integration, and PC hardware repair, assembly and optimization.',
         },
       ],
     },
@@ -461,6 +543,8 @@ export const translations = {
             { name: 'Java', level: 80 },
             { name: 'C / C++', level: 75 },
             { name: 'HTML / CSS', level: 85 },
+            { name: 'Go', level: 85 },
+            { name: 'Rust', level: 70 },
           ],
         },
         {
@@ -477,6 +561,7 @@ export const translations = {
           items: [
             { name: 'ASP.NET', level: 75 },
             { name: '.NET Framework', level: 75 },
+            { name: 'REST API Design & Integration', level: 75 },
           ],
         },
         {
@@ -484,6 +569,8 @@ export const translations = {
           jp: 'データベース',
           items: [
             { name: 'SQL', level: 75 },
+            { name: 'SQL Server', level: 75 },
+            { name: 'MySQL', level: 70 },
             { name: 'MongoDB', level: 60 },
             { name: 'Redis', level: 55 },
           ],
@@ -492,8 +579,10 @@ export const translations = {
           name: 'AI & Data Science',
           jp: 'AI',
           items: [
+            { name: 'TensorFlow', level: 80 },
+            { name: 'PyTorch', level: 80 },
+            { name: 'scikit-learn', level: 70 },
             { name: 'Machine Learning', level: 68 },
-            { name: 'TensorFlow', level: 62 },
             { name: 'Data Analysis', level: 70 },
           ],
         },
@@ -503,7 +592,13 @@ export const translations = {
           items: [
             { name: 'Git', level: 80 },
             { name: 'Linux', level: 70 },
-            { name: 'Hardware Repair', level: 82 },
+            { name: 'Docker', level: 65 },
+            { name: '3D Printing', level: 70 },
+            { name: 'IoT', level: 65 },
+            { name: 'Arduino', level: 65 },
+            { name: 'Circuit Soldering & Repair', level: 70 },
+            { name: 'Phone Repair', level: 85 },
+            { name: 'PC Assembly & Repair', level: 82 },
             { name: 'Networking', level: 65 },
             { name: 'Project Management', level: 70 },
           ],
