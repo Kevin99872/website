@@ -53,7 +53,7 @@ export default function Nav() {
           aria-label="Kevin Kai — home"
           className="group flex items-center gap-2 font-serif-jp text-lg font-semibold tracking-wide text-sakura-600 dark:text-sakura-500"
         >
-          <Logo className="h-7 w-7 shrink-0 transition-transform duration-500 ease-out group-hover:rotate-[72deg] group-hover:scale-110" />
+          <Logo className="h-8 w-8 shrink-0 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" />
           Kevin Kai
         </button>
 
