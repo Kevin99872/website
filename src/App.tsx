@@ -1,6 +1,5 @@
 import { ThemeProvider } from './contexts/ThemeContext'
 import { LanguageProvider } from './contexts/LanguageContext'
-import SakuraPetals from './components/SakuraPetals'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -16,7 +15,6 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <SakuraPetals />
         <Nav />
         <main>
           <Hero />

@@ -1,90 +1,114 @@
+import { useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { useLanguage } from '../contexts/LanguageContext'
-import SectionHeading from './SectionHeading'
+import Section from './Section'
+
+const INITIAL_COUNT = 8
+
+// One date column shared by the timeline and every list below, so they align.
+const ROW = 'grid gap-x-6 gap-y-1 border-b border-border sm:grid-cols-[9rem_minmax(0,1fr)]'
+const DATE = 'text-xs leading-6 tabular-nums text-text-muted'
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="mt-14">
+      <h3 className="border-b border-text/30 pb-3 font-serif-jp text-lg font-semibold text-text">
+        {title}
+      </h3>
+      <ul>{children}</ul>
+    </div>
+  )
+}
+
+function Row({ date, title, note }: { date: string; title: string; note?: string }) {
+  return (
+    <li className={`${ROW} py-3`}>
+      <p className={DATE}>{date}</p>
+      <div className="min-w-0 break-words">
+        <p className="text-sm leading-6 text-text">{title}</p>
+        {note && <p className="text-sm leading-relaxed text-text-muted">{note}</p>}
+      </div>
+    </li>
+  )
+}
 
 export default function Experience() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
+  const [expanded, setExpanded] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+
+  const { items } = t.experience
+  const visible = expanded ? items : items.slice(0, INITIAL_COUNT)
+
+  const toggle = () => {
+    flushSync(() => setExpanded(!expanded))
+    // Collapsing removes rows above the button; keep it on screen.
+    if (expanded) toggleRef.current?.scrollIntoView({ block: 'nearest' })
+  }
+
+  const label = expanded
+    ? lang === 'zh' ? '收合' : 'Show less'
+    : lang === 'zh' ? `顯示全部 ${items.length} 筆` : `Show all ${items.length}`
 
   return (
-    <section id="experience" className="relative bg-bg-soft px-6 py-24">
-      <div className="mx-auto max-w-3xl">
-        <SectionHeading title={t.experience.title} jp={t.experience.jp} desc={t.experience.desc} />
-
-        <ol className="relative border-l-2 border-sakura-200 pl-6">
-          {t.experience.items.map((item, i) => (
-            <li key={i} className="mb-10 last:mb-0">
-              <span className="absolute -left-[9px] mt-1.5 h-4 w-4 rounded-full border-2 border-surface bg-sakura-400" />
-              <p className="text-xs font-semibold uppercase tracking-wider text-sakura-500">
-                {item.period}
-              </p>
-              <h3 className="mt-1 font-serif-jp text-lg font-semibold text-text">{item.title}</h3>
-              <p className="text-sm font-medium text-text-muted">{item.org}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-text-muted">{item.desc}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-16 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
-            <h3 className="font-serif-jp text-lg font-semibold text-sakura-600">
-              {t.experience.educationTitle}
-            </h3>
-            <ul className="mt-4 space-y-4">
-              {t.experience.education.map((e) => (
-                <li key={e.school} className="border-l-2 border-sakura-200 pl-4">
-                  <p className="text-xs font-medium text-text-muted">{e.period}</p>
-                  <p className="font-medium text-text">{e.school}</p>
-                  <p className="text-sm text-text-muted">{e.desc}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
-              <h3 className="font-serif-jp text-lg font-semibold text-sakura-600">
-                {t.experience.certificationsTitle}
+    <Section
+      id="experience"
+      title={t.experience.title}
+      jp={t.experience.jp}
+      desc={t.experience.desc}
+      tone="soft"
+    >
+      <ol id="experience-timeline" className="border-t border-text/30">
+        {visible.map((item, i) => (
+          <li key={i} className={`${ROW} py-6`}>
+            <p className={DATE}>{item.period}</p>
+            <div className="min-w-0 break-words">
+              <h3 className="font-serif-jp text-lg font-semibold leading-6 text-text">
+                {item.title}
               </h3>
-              <ul className="mt-4 space-y-3">
-                {t.experience.certifications.map((c) => (
-                  <li key={c.name} className="flex justify-between gap-3 text-sm">
-                    <span className="text-text">{c.name}</span>
-                    <span className="shrink-0 text-text-muted">{c.date}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-1.5 text-xs font-medium text-sakura-600">{item.org}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">{item.desc}</p>
             </div>
+          </li>
+        ))}
+      </ol>
 
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">
-              <h3 className="font-serif-jp text-lg font-semibold text-sakura-600">
-                {t.experience.competitionsTitle}
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {t.experience.competitions.map((c) => (
-                  <li key={c.name} className="flex justify-between gap-3 text-sm">
-                    <span className="text-text">{c.name}</span>
-                    <span className="shrink-0 text-text-muted">{c.date}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+      {items.length > INITIAL_COUNT && (
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={toggle}
+          aria-expanded={expanded}
+          aria-controls="experience-timeline"
+          className="mt-4 cursor-pointer py-1 text-sm font-medium tabular-nums text-sakura-600 underline decoration-border underline-offset-4 transition-colors hover:decoration-current sm:ml-[10.5rem]"
+        >
+          {label}
+        </button>
+      )}
 
-        <div className="mt-6 rounded-2xl border border-border bg-surface p-6 shadow-sm">
-          <h3 className="font-serif-jp text-lg font-semibold text-sakura-600">
-            {t.experience.papersTitle}
-          </h3>
-          <ul className="mt-4 space-y-4">
-            {t.experience.papers.map((p) => (
-              <li key={p.title} className="border-l-2 border-sakura-200 pl-4">
-                <p className="text-xs font-medium text-text-muted">{p.date}</p>
-                <p className="font-medium text-text">{p.title}</p>
-                <p className="text-sm text-text-muted">{p.venue}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
+      <Group title={t.experience.educationTitle}>
+        {t.experience.education.map((e) => (
+          <Row key={e.school} date={e.period} title={e.school} note={e.desc} />
+        ))}
+      </Group>
+
+      <Group title={t.experience.certificationsTitle}>
+        {t.experience.certifications.map((c) => (
+          <Row key={c.name} date={c.date} title={c.name} />
+        ))}
+      </Group>
+
+      <Group title={t.experience.competitionsTitle}>
+        {t.experience.competitions.map((c) => (
+          <Row key={c.name} date={c.date} title={c.name} />
+        ))}
+      </Group>
+
+      <Group title={t.experience.papersTitle}>
+        {t.experience.papers.map((p) => (
+          <Row key={p.title} date={p.date} title={p.title} note={p.venue} />
+        ))}
+      </Group>
+    </Section>
   )
 }

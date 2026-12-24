@@ -39,33 +39,46 @@ export default function Nav() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  // Over the hero photo the bar is transparent with light text.
+  const overHero = !scrolled && !open
+  const control = `rounded-md border px-2.5 text-xs font-medium transition-colors ${
+    overHero
+      ? 'border-white/30 text-white hover:border-white'
+      : 'border-border text-text-muted hover:border-sakura-500 hover:text-sakura-600'
+  }`
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-surface/85 shadow-[0_2px_20px_-4px_hsl(var(--shadow-color)/0.3)] backdrop-blur-md'
-          : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+        overHero ? 'border-transparent bg-transparent' : 'border-border bg-bg/95 backdrop-blur-sm'
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
         <button
           onClick={() => handleNavClick('home')}
           aria-label="Kevin Kai — home"
-          className="group flex items-center gap-2 font-serif-jp text-lg font-semibold tracking-wide text-sakura-600 dark:text-sakura-500"
+          className={`flex items-center gap-2.5 font-serif-jp text-base font-semibold tracking-wide ${
+            overHero ? 'text-white' : 'text-text'
+          }`}
         >
-          <Logo className="h-8 w-8 shrink-0 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6" />
+          <Logo className="h-7 w-7 shrink-0" />
           Kevin Kai
         </button>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden h-full items-stretch gap-7 lg:flex">
           {SECTIONS.map((id) => (
-            <li key={id}>
+            <li key={id} className="flex">
               <button
                 onClick={() => handleNavClick(id)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                aria-current={active === id ? 'true' : undefined}
+                className={`border-b-2 pt-0.5 text-sm transition-colors ${
                   active === id
-                    ? 'bg-sakura-100 text-sakura-700 dark:bg-sakura-100 dark:text-sakura-700'
-                    : 'text-text-muted hover:bg-sakura-50 hover:text-sakura-600'
+                    ? overHero
+                      ? 'border-white text-white'
+                      : 'border-sakura-600 text-text'
+                    : overHero
+                      ? 'border-transparent text-white/75 hover:text-white'
+                      : 'border-transparent text-text-muted hover:text-text'
                 }`}
               >
                 {t.nav[id]}
@@ -75,26 +88,22 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={toggleLang}
-            aria-label="Toggle language"
-            className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-text-muted transition-colors hover:border-sakura-300 hover:text-sakura-600"
-          >
-            {lang === 'zh' ? '中 / EN' : 'EN / 中'}
+          <button onClick={toggleLang} aria-label="Toggle language" className={`h-8 ${control}`}>
+            {lang === 'zh' ? 'EN' : '中文'}
           </button>
 
           <button
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? t.theme.toggleToLight : t.theme.toggleToDark}
-            className="grid h-9 w-9 place-items-center rounded-full border border-border text-text-muted transition-colors hover:border-sakura-300 hover:text-sakura-600"
+            className={`grid h-8 w-8 place-items-center !px-0 ${control}`}
           >
             {theme === 'dark' ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4.5 w-4.5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4">
                 <circle cx="12" cy="12" r="4.5" />
                 <path strokeLinecap="round" d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5">
+              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
                 <path d="M20.5 14.5a8.5 8.5 0 1 1-9-13 7 7 0 0 0 9 13Z" />
               </svg>
             )}
@@ -103,7 +112,7 @@ export default function Nav() {
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="grid h-9 w-9 place-items-center rounded-full border border-border text-text-muted lg:hidden"
+            className={`grid h-8 w-8 place-items-center !px-0 lg:hidden ${control}`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
               {open ? (
@@ -117,13 +126,13 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <ul className="flex flex-col gap-1 border-t border-border bg-surface px-5 py-3 lg:hidden">
+        <ul className="flex flex-col border-t border-border bg-bg px-5 py-2 lg:hidden">
           {SECTIONS.map((id) => (
             <li key={id}>
               <button
                 onClick={() => handleNavClick(id)}
-                className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium ${
-                  active === id ? 'bg-sakura-100 text-sakura-700' : 'text-text-muted'
+                className={`block w-full border-l-2 px-3 py-2.5 text-left text-sm ${
+                  active === id ? 'border-sakura-600 text-text' : 'border-transparent text-text-muted'
                 }`}
               >
                 {t.nav[id]}

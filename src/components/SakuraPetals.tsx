@@ -12,13 +12,13 @@ interface Petal {
   hue: number
 }
 
-const PETAL_COUNT = 22
+const PETAL_COUNT = 9
 
 function makePetals(): Petal[] {
   return Array.from({ length: PETAL_COUNT }, (_, id) => ({
     id,
     left: Math.random() * 100,
-    size: 10 + Math.random() * 12,
+    size: 7 + Math.random() * 7,
     duration: 9 + Math.random() * 8,
     delay: Math.random() * 14,
     drift: (Math.random() - 0.5) * 160,
@@ -33,7 +33,7 @@ export default function SakuraPetals() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
       aria-hidden="true"
     >
       {petals.map((p) => (

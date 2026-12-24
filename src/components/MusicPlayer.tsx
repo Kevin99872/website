@@ -187,7 +187,7 @@ export default function MusicPlayer() {
       </div>
 
       {open && (
-        <div className="w-64 rounded-2xl border border-border bg-surface/95 p-3 shadow-xl backdrop-blur-md">
+        <div className="w-64 rounded-md border border-border bg-surface p-2 shadow-lg">
           <p className="px-1 pb-2 text-xs font-semibold tracking-wide text-text-muted">
             {t.music.playlist}
           </p>
@@ -197,7 +197,7 @@ export default function MusicPlayer() {
                 <button
                   onClick={() => select(i)}
                   title={track.title}
-                  className={`w-full truncate rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                  className={`w-full truncate rounded px-3 py-2 text-left text-xs transition-colors ${
                     i === index
                       ? 'bg-sakura-500/15 font-semibold text-sakura-600'
                       : 'text-text-muted hover:bg-sakura-50 hover:text-sakura-600'
@@ -213,7 +213,7 @@ export default function MusicPlayer() {
       )}
 
       <div
-        className={`flex items-center gap-1.5 rounded-full border bg-surface/90 px-2 py-2 shadow-lg backdrop-blur-md transition-colors duration-500 ${
+        className={`flex items-center gap-0.5 rounded-md border bg-surface p-1 shadow-md ${
           playing ? 'border-sakura-300' : 'border-border'
         }`}
       >
@@ -221,7 +221,7 @@ export default function MusicPlayer() {
           onClick={() => jump(-1)}
           disabled={!ready}
           aria-label={t.music.prev}
-          className="grid h-8 w-8 place-items-center rounded-full text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
+          className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
             <path d="M7 6h2v12H7zM20 6v12L11 12z" />
@@ -233,18 +233,8 @@ export default function MusicPlayer() {
           disabled={!ready}
           aria-label={playing ? t.music.pause : t.music.play}
           title={ready ? `${t.music.title} — ${current.title}` : t.music.loading}
-          className={`group relative grid h-10 w-10 place-items-center rounded-full bg-sakura-500 text-white transition-all duration-300 hover:scale-110 hover:bg-sakura-600 active:scale-95 disabled:opacity-50 ${
-            playing ? 'music-playing scale-105' : 'shadow-md shadow-sakura-500/30'
-          }`}
+          className="group relative grid h-8 w-8 place-items-center rounded bg-sakura-600 text-surface transition-colors hover:bg-sakura-700 disabled:opacity-50"
         >
-          {/* Sakura-pink ripples while the music is running. */}
-          {playing && (
-            <>
-              <span className="music-ripple" />
-              <span className="music-ripple" style={{ animationDelay: '1.2s' }} />
-            </>
-          )}
-
           {buffering ? (
             // Loading the next stream.
             <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5 animate-spin">
@@ -288,7 +278,7 @@ export default function MusicPlayer() {
           onClick={() => jump(1)}
           disabled={!ready}
           aria-label={t.music.next}
-          className="grid h-8 w-8 place-items-center rounded-full text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
+          className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
             <path d="M15 6h2v12h-2zM4 6v12l9-6z" />
@@ -299,7 +289,7 @@ export default function MusicPlayer() {
           onClick={toggleMute}
           disabled={!ready}
           aria-label={muted ? t.music.unmute : t.music.mute}
-          className="grid h-8 w-8 place-items-center rounded-full text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
+          className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
         >
           {muted ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4">
@@ -316,7 +306,7 @@ export default function MusicPlayer() {
           onClick={() => setOpen((o) => !o)}
           aria-label={t.music.playlist}
           aria-expanded={open}
-          className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${
+          className={`grid h-8 w-8 place-items-center rounded transition-colors ${
             open ? 'text-sakura-600' : 'text-text-muted hover:text-sakura-600'
           }`}
         >

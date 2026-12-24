@@ -1,45 +1,54 @@
 import { useLanguage } from '../contexts/LanguageContext'
-import SectionHeading from './SectionHeading'
+import Section from './Section'
+
+const TIERS = [
+  { min: 85, label: { zh: '精通', en: 'Advanced' }, className: 'font-semibold text-text' },
+  { min: 70, label: { zh: '熟練', en: 'Proficient' }, className: 'text-text' },
+  { min: 0, label: { zh: '熟悉', en: 'Familiar' }, className: 'text-text-muted' },
+]
 
 export default function Skills() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   return (
-    <section id="skills" className="relative bg-bg px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <SectionHeading title={t.skills.title} jp={t.skills.jp} desc={t.skills.desc} />
+    <Section id="skills" title={t.skills.title} jp={t.skills.jp} desc={t.skills.desc} tone="base">
+      <div className="divide-y divide-border border-y border-border">
+        {t.skills.categories.map((cat) => {
+          const sorted = [...cat.items].sort((a, b) => b.level - a.level)
+          const groups = TIERS.map((tier, i) => ({
+            ...tier,
+            items: sorted.filter(
+              (s) => s.level >= tier.min && (i === 0 || s.level < TIERS[i - 1].min),
+            ),
+          })).filter((group) => group.items.length > 0)
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {t.skills.categories.map((cat) => (
-            <div
-              key={cat.name}
-              className="rounded-2xl border border-border bg-surface p-6 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <div className="mb-4 flex items-baseline justify-between">
+          return (
+            <div key={cat.name} className="grid gap-4 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8">
+              <div>
                 <h3 className="font-serif-jp text-base font-semibold text-text">{cat.name}</h3>
-                <span className="text-xs tracking-widest text-sakura-500">{cat.jp}</span>
+                <p className="mt-1 text-xs tracking-widest text-text-muted">{cat.jp}</p>
               </div>
 
-              <ul className="space-y-3">
-                {cat.items.map((skill) => (
-                  <li key={skill.name}>
-                    <div className="mb-1 flex items-center justify-between text-sm">
-                      <span className="text-text-muted">{skill.name}</span>
-                      <span className="text-xs text-sakura-500">{skill.level}%</span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-sakura-50">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-sakura-300 to-sakura-500"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                  </li>
+              <dl className="space-y-3">
+                {groups.map((group) => (
+                  <div key={group.min} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-4">
+                    <dt className="text-xs text-text-muted">{group.label[lang]}</dt>
+                    <dd>
+                      <ul className="flex flex-wrap gap-x-6 gap-y-1.5">
+                        {group.items.map((skill) => (
+                          <li key={skill.name} className={`text-sm leading-6 ${group.className}`}>
+                            {skill.name}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
-          ))}
-        </div>
+          )
+        })}
       </div>
-    </section>
+    </Section>
   )
 }
