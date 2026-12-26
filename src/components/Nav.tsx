@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react'
 import { useTheme } from '../contexts/ThemeContext'
 import { useLanguage } from '../contexts/LanguageContext'
+import { blogHref, Link, sectionHref } from '../router'
 import Logo from './Logo'
 
 const SECTIONS = ['home', 'about', 'cv', 'experience', 'skills', 'portfolio', 'contact'] as const
+const ITEMS = [...SECTIONS, 'blog'] as const
 
-export default function Nav() {
+const itemHref = (id: (typeof ITEMS)[number]) => (id === 'blog' ? blogHref() : sectionHref(id))
+
+export default function Nav({ onHome }: { onHome: boolean }) {
   const { theme, toggleTheme } = useTheme()
   const { lang, toggleLang, t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState<string>('home')
+  const [section, setSection] = useState<string>('home')
+  const active = onHome ? section : 'blog'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -19,10 +24,11 @@ export default function Nav() {
   }, [])
 
   useEffect(() => {
+    if (!onHome) return
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
+          if (entry.isIntersecting) setSection(entry.target.id)
         })
       },
       { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
@@ -32,15 +38,12 @@ export default function Nav() {
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
-  }, [])
+  }, [onHome])
 
-  const handleNavClick = (id: string) => {
-    setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const close = () => setOpen(false)
 
   // Over the hero photo the bar is transparent with light text.
-  const overHero = !scrolled && !open
+  const overHero = onHome && !scrolled && !open
   const control = `rounded-md border px-2.5 text-xs font-medium transition-colors ${
     overHero
       ? 'border-white/30 text-white hover:border-white'
@@ -53,9 +56,10 @@ export default function Nav() {
         overHero ? 'border-transparent bg-transparent' : 'border-border bg-bg/95 backdrop-blur-sm'
       }`}
     >
-      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
-        <button
-          onClick={() => handleNavClick('home')}
+      <nav className="mx-auto flex h-14 max-w-[74.5rem] items-center justify-between px-5">
+        <Link
+          href={sectionHref('home')}
+          onClick={close}
           aria-label="Kevin Kai — home"
           className={`flex items-center gap-2.5 font-serif-jp text-base font-semibold tracking-wide ${
             overHero ? 'text-white' : 'text-text'
@@ -63,15 +67,15 @@ export default function Nav() {
         >
           <Logo className="h-7 w-7 shrink-0" />
           Kevin Kai
-        </button>
+        </Link>
 
-        <ul className="hidden h-full items-stretch gap-7 lg:flex">
-          {SECTIONS.map((id) => (
+        <ul className="hidden h-full items-stretch gap-6 lg:flex">
+          {ITEMS.map((id) => (
             <li key={id} className="flex">
-              <button
-                onClick={() => handleNavClick(id)}
+              <Link
+                href={itemHref(id)}
                 aria-current={active === id ? 'true' : undefined}
-                className={`border-b-2 pt-0.5 text-sm transition-colors ${
+                className={`flex items-center border-b-2 pt-0.5 text-sm transition-colors ${
                   active === id
                     ? overHero
                       ? 'border-white text-white'
@@ -82,7 +86,7 @@ export default function Nav() {
                 }`}
               >
                 {t.nav[id]}
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
@@ -112,6 +116,7 @@ export default function Nav() {
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
+            aria-expanded={open}
             className={`grid h-8 w-8 place-items-center !px-0 lg:hidden ${control}`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
@@ -127,16 +132,18 @@ export default function Nav() {
 
       {open && (
         <ul className="flex flex-col border-t border-border bg-bg px-5 py-2 lg:hidden">
-          {SECTIONS.map((id) => (
+          {ITEMS.map((id) => (
             <li key={id}>
-              <button
-                onClick={() => handleNavClick(id)}
+              <Link
+                href={itemHref(id)}
+                onClick={close}
+                aria-current={active === id ? 'true' : undefined}
                 className={`block w-full border-l-2 px-3 py-2.5 text-left text-sm ${
                   active === id ? 'border-sakura-600 text-text' : 'border-transparent text-text-muted'
                 }`}
               >
                 {t.nav[id]}
-              </button>
+              </Link>
             </li>
           ))}
         </ul>

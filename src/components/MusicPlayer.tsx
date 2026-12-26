@@ -23,7 +23,11 @@ export default function MusicPlayer() {
   const playerRef = useRef<any>(null)
   const startedRef = useRef(false)
   const failuresRef = useRef(0)
+  // Set when play is pressed before the YouTube player has finished loading.
+  const playWhenReadyRef = useRef(false)
 
+  // The YouTube scripts are only fetched once a visitor reaches for the player.
+  const [wanted, setWanted] = useState(false)
   const [ready, setReady] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [buffering, setBuffering] = useState(false)
@@ -47,7 +51,7 @@ export default function MusicPlayer() {
   // --- create the (hidden) YouTube player once -----------------------------
   useEffect(() => {
     const first = tracks[0]
-    if (!first) return
+    if (!wanted || !first) return
 
     function createPlayer() {
       if (!targetRef.current || playerRef.current || !window.YT?.Player) return
@@ -100,7 +104,7 @@ export default function MusicPlayer() {
         createPlayer()
       }
     }
-  }, [advance, tracks])
+  }, [advance, tracks, wanted])
 
   // Never let the spinner outlive the load it was showing (e.g. the browser
   // refused playback and YouTube reports no further state change).
@@ -109,18 +113,6 @@ export default function MusicPlayer() {
     const id = window.setTimeout(() => setBuffering(false), 8000)
     return () => window.clearTimeout(id)
   }, [buffering])
-
-  // --- keep the player in sync with the selected track ---------------------
-  useEffect(() => {
-    const p = playerRef.current
-    if (!p || !ready || !current) return
-    if (startedRef.current) {
-      p.loadVideoById(current.videoId)
-      p.playVideo()
-    } else {
-      p.cueVideoById(current.videoId)
-    }
-  }, [index, ready, current])
 
   const unmuteAndPlay = (p: any) => {
     p.unMute()
@@ -136,9 +128,35 @@ export default function MusicPlayer() {
     unmuteAndPlay(p)
   }
 
+  // --- keep the player in sync with the selected track ---------------------
+  useEffect(() => {
+    const p = playerRef.current
+    if (!p || !ready || !current) return
+    if (startedRef.current) {
+      p.loadVideoById(current.videoId)
+      p.playVideo()
+    } else if (playWhenReadyRef.current) {
+      playWhenReadyRef.current = false
+      markStarted(p)
+      p.loadVideoById(current.videoId)
+      p.playVideo()
+    } else {
+      p.cueVideoById(current.videoId)
+    }
+  }, [index, ready, current])
+
+  const requestPlay = () => {
+    playWhenReadyRef.current = true
+    setWanted(true)
+    setBuffering(true)
+  }
+
   const togglePlay = () => {
     const p = playerRef.current
-    if (!p) return
+    if (!p || !ready) {
+      requestPlay()
+      return
+    }
     if (playing) {
       p.pauseVideo()
       return
@@ -151,9 +169,12 @@ export default function MusicPlayer() {
   // Prev / next buttons: a click counts as the gesture, so the new track plays.
   const jump = (step: number) => {
     const p = playerRef.current
-    if (p) markStarted(p)
-    setBuffering(true)
-    startedRef.current = true
+    if (p && ready) {
+      markStarted(p)
+      setBuffering(true)
+    } else {
+      requestPlay()
+    }
     advance(step)
   }
 
@@ -170,9 +191,12 @@ export default function MusicPlayer() {
 
   const select = (i: number) => {
     const p = playerRef.current
-    if (p) markStarted(p)
-    setBuffering(true)
-    startedRef.current = true
+    if (p && ready) {
+      markStarted(p)
+      setBuffering(true)
+    } else {
+      requestPlay()
+    }
     failuresRef.current = 0
     setIndex(i)
   }
@@ -180,7 +204,11 @@ export default function MusicPlayer() {
   if (!current) return null
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+    <div
+      className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2"
+      onPointerEnter={() => setWanted(true)}
+      onFocus={() => setWanted(true)}
+    >
       {/* Hidden audio source — kept at 1px so YouTube still treats it as visible. */}
       <div className="pointer-events-none fixed bottom-0 left-0 h-px w-px overflow-hidden opacity-[0.01]">
         <div ref={targetRef} />
@@ -219,7 +247,6 @@ export default function MusicPlayer() {
       >
         <button
           onClick={() => jump(-1)}
-          disabled={!ready}
           aria-label={t.music.prev}
           className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
         >
@@ -230,9 +257,8 @@ export default function MusicPlayer() {
 
         <button
           onClick={togglePlay}
-          disabled={!ready}
           aria-label={playing ? t.music.pause : t.music.play}
-          title={ready ? `${t.music.title} — ${current.title}` : t.music.loading}
+          title={buffering ? t.music.loading : `${t.music.title} — ${current.title}`}
           className="group relative grid h-8 w-8 place-items-center rounded bg-sakura-600 text-surface transition-colors hover:bg-sakura-700 disabled:opacity-50"
         >
           {buffering ? (
@@ -276,7 +302,6 @@ export default function MusicPlayer() {
 
         <button
           onClick={() => jump(1)}
-          disabled={!ready}
           aria-label={t.music.next}
           className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
         >

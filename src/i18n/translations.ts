@@ -16,6 +16,7 @@ export const translations = {
       skills: '技能樹',
       portfolio: '作品集',
       contact: '聯絡我',
+      blog: '部落格',
     },
     hero: {
       greeting: 'ようこそ',
@@ -289,7 +290,8 @@ export const translations = {
     portfolio: {
       title: '作品集',
       jp: 'ポートフォリオ',
-      desc: '以下專案自動同步自我的 GitHub 倉庫。',
+      desc: '三個主要作品各有自己的網站，其餘專案自動同步自我的 GitHub 倉庫。',
+      moreTitle: '其他專案',
       loading: '載入 GitHub 專案中……',
       error: '讀取 GitHub 專案時發生錯誤，請稍後再試，或直接前往 GitHub 查看。',
       viewGithub: '前往 GitHub',
@@ -305,6 +307,14 @@ export const translations = {
       hoursLabel: '可聯絡時間',
       hours: '每日 09:00 — 21:00',
       emailCta: '寄送 Email',
+    },
+    blog: {
+      title: '部落格',
+      jp: 'ブログ',
+      desc: '開發筆記與作品紀錄。',
+      empty: '目前還沒有文章。',
+      back: '所有文章',
+      notFound: '找不到這篇文章',
     },
     music: {
       title: 'Lofi 背景音樂',
@@ -335,6 +345,7 @@ export const translations = {
       skills: 'Skills',
       portfolio: 'Portfolio',
       contact: 'Contact',
+      blog: 'Blog',
     },
     hero: {
       greeting: 'Welcome',
@@ -608,7 +619,8 @@ export const translations = {
     portfolio: {
       title: 'Portfolio',
       jp: 'ポートフォリオ',
-      desc: 'These projects auto-sync from my GitHub repositories.',
+      desc: 'My three main projects each have their own site. The rest sync from my GitHub repositories.',
+      moreTitle: 'Other projects',
       loading: 'Loading GitHub projects…',
       error: 'Something went wrong loading GitHub projects. Please try again later or visit GitHub directly.',
       viewGithub: 'Visit GitHub',
@@ -624,6 +636,14 @@ export const translations = {
       hoursLabel: 'Available Hours',
       hours: 'Daily 09:00 — 21:00',
       emailCta: 'Send an Email',
+    },
+    blog: {
+      title: 'Blog',
+      jp: 'ブログ',
+      desc: 'Development notes and project write-ups.',
+      empty: 'No posts yet.',
+      back: 'All posts',
+      notFound: 'Post not found',
     },
     music: {
       title: 'Lofi Background Music',

@@ -17,7 +17,10 @@ export default function Typewriter({
   const [text, setText] = useState('')
   const [phase, setPhase] = useState<'typing' | 'deleting'>('typing')
 
+  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
   useEffect(() => {
+    if (reducedMotion) return
     const currentWord = words[wordIndex % words.length] ?? ''
     let timeout: ReturnType<typeof setTimeout>
 
@@ -45,7 +48,9 @@ export default function Typewriter({
     }
 
     return () => clearTimeout(timeout)
-  }, [text, phase, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration])
+  }, [text, phase, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration, reducedMotion])
+
+  if (reducedMotion) return <span>{words[0]}</span>
 
   return (
     <span className="whitespace-nowrap">

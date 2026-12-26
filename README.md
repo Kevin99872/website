@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# kevinkai.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+個人網站與部落格，使用 React、TypeScript、Tailwind CSS 與 Vite。推送到 `main` 後，GitHub Actions 會部署到 Cloudflare Workers。
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173/website/
+npm run build:cf   # 產生 kevinkai.dev 用的 dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 新增部落格文章
+
+在 `src/content/blog/` 新增 `<網址代號>.zh.md`，英文版另存為 `<網址代號>.en.md`（可省略，沒有翻譯時會顯示現有的語言）。代號只能用小寫英文、數字與 `-`。
+
+```md
+---
+title: 文章標題
+date: 2026-12-27
+summary: 列表與分享預覽會顯示的一句話
+draft: true
+---
+
+內文使用 Markdown。
+```
+
+`draft: true` 的文章只會出現在 `npm run dev`；要發布時刪掉這一行。
+
+## 修改內容
+
+| 要改什麼 | 位置 |
+| --- | --- |
+| 作品集最前面的三個作品 | `src/data/featuredWorks.ts`，截圖在 `public/images/work/` |
+| 其他 GitHub 專案的中英文說明 | `src/data/repoOverrides.ts` |
+| 網站文案 | `src/i18n/translations.ts` |
+| 背景音樂 | `src/data/lofiTracks.ts` |
+| 首頁主圖原檔 | `originals/hero-bg.png` |

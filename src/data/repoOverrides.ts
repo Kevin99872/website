@@ -9,23 +9,6 @@ export interface RepoOverride {
 // keyed by repo name. Everything else (stars, language, links, thumbnail)
 // still comes live from the GitHub API.
 export const repoOverrides: Record<string, RepoOverride> = {
-  'Information-related-license-exam-practice-system': {
-    title: { zh: '資訊相關證照題庫練習系統', en: 'IT Certification Exam Practice System' },
-    description: {
-      zh: '一套資訊相關證照的題庫練習系統，可依題型出題、作答並即時對答案，協助準備國家技術士證照考試。',
-      en: 'A question-bank practice system for IT certification exams — generates questions by category, lets users answer, and grades instantly to help prep for national technician exams.',
-    },
-    tag: { zh: '題庫系統', en: 'Exam Question Bank' },
-    featured: true,
-  },
-  KTISV: {
-    title: { zh: 'KTISV', en: 'KTISV' },
-    description: {
-      zh: '以 C# 開發的系統專案，聚焦於資料處理與流程自動化。',
-      en: 'A C# system project focused on data processing and workflow automation.',
-    },
-    tag: { zh: 'C# 系統', en: 'C# System' },
-  },
   'Go-to-your-job-opening-wishing-well': {
     title: { zh: '許願池求職小工具', en: 'Job-Opening Wishing Well' },
     description: {
@@ -93,5 +76,6 @@ export const repoOverrides: Record<string, RepoOverride> = {
   },
 }
 
-// Repos to hide from the auto-filled portfolio (profile README repo, etc.)
-export const excludedRepoNames = ['kevin99872']
+// Repos to hide from the auto-filled list: the profile README, and the works
+// that already have their own spot in featuredWorks.ts.
+export const excludedRepoNames = ['kevin99872', 'KTISV', 'EZCS', 'EZmcp-Server']

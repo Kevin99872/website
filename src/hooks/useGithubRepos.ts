@@ -16,13 +16,35 @@ export interface GithubRepo {
 
 const GITHUB_USER = 'kevin99872'
 
+// GitHub allows 60 anonymous requests per hour, so reuse the list within a visit.
+const CACHE_KEY = 'github-repos'
+const CACHE_MS = 10 * 60 * 1000
+
+function readCache(): GithubRepo[] | null {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null')
+    return cached && Date.now() - cached.at < CACHE_MS ? cached.repos : null
+  } catch {
+    return null
+  }
+}
+
+function writeCache(repos: GithubRepo[]) {
+  try {
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), repos }))
+  } catch {
+    // Storage is full or blocked: the next visit just fetches again.
+  }
+}
+
 type Status = 'loading' | 'success' | 'error'
 
 export function useGithubRepos() {
-  const [repos, setRepos] = useState<GithubRepo[]>([])
-  const [status, setStatus] = useState<Status>('loading')
+  const [repos, setRepos] = useState<GithubRepo[]>(() => readCache() ?? [])
+  const [status, setStatus] = useState<Status>(() => (readCache() ? 'success' : 'loading'))
 
   useEffect(() => {
+    if (readCache()) return
     let cancelled = false
 
     async function load() {
@@ -37,6 +59,7 @@ export function useGithubRepos() {
         const filtered = data
           .filter((r) => !r.fork && !excludedRepoNames.includes(r.name))
           .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
+        writeCache(filtered)
         setRepos(filtered)
         setStatus('success')
       } catch {

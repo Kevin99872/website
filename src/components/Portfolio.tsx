@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useGithubRepos, repoThumbnail } from '../hooks/useGithubRepos'
 import { repoOverrides } from '../data/repoOverrides'
+import FeaturedWorks from './FeaturedWorks'
 import Section from './Section'
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -18,7 +19,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   'Jupyter Notebook': '#DA5B0B',
 }
 
-const INITIAL_COUNT = 8
+const INITIAL_COUNT = 5
 
 const linkClass = 'font-medium text-sakura-600 underline-offset-4 hover:underline'
 
@@ -38,6 +39,10 @@ export default function Portfolio() {
 
   return (
     <Section id="portfolio" title={t.portfolio.title} jp={t.portfolio.jp} desc={t.portfolio.desc} tone="soft">
+      <FeaturedWorks />
+
+      <h3 className="mt-20 mb-5 font-serif-jp text-xl font-bold text-text">{t.portfolio.moreTitle}</h3>
+
       {status === 'loading' && (
         <p role="status" className="border-y border-border py-6 text-sm text-text-muted">
           {t.portfolio.loading}
@@ -81,7 +86,7 @@ export default function Portfolio() {
                           {tag}
                         </p>
                       )}
-                      <h3 className="font-serif-jp text-lg font-semibold break-words text-text">{title}</h3>
+                      <h4 className="font-serif-jp text-lg font-semibold break-words text-text">{title}</h4>
                       {desc && (
                         <p className="mt-2 line-clamp-3 max-w-xl text-sm leading-relaxed text-text-muted">
                           {desc}
@@ -126,7 +131,7 @@ export default function Portfolio() {
                     <div className="hidden aspect-video self-start overflow-hidden rounded-md border border-border bg-bg sm:block">
                       <img
                         src={repoThumbnail(repo.name)}
-                        alt={title}
+                        alt=""
                         loading="lazy"
                         className="h-full w-full object-cover"
                         onError={(e) => {
