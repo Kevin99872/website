@@ -1,6 +1,6 @@
 # kevinkai.dev
 
-個人網站與部落格，使用 React、TypeScript、Tailwind CSS 與 Vite。推送到 `main` 後，GitHub Actions 會部署到 Cloudflare Workers。
+個人網站與部落格，使用 React、TypeScript、Tailwind CSS 與 Vite。推送到 `main` 後，Cloudflare 的 Workers Builds 會自動建置並部署。
 
 ```bash
 npm install
