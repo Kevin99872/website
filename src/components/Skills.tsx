@@ -12,7 +12,7 @@ export default function Skills() {
 
   return (
     <Section id="skills" title={t.skills.title} jp={t.skills.jp} desc={t.skills.desc} tone="base">
-      <div className="divide-y divide-border border-y border-border">
+      <div className="draw-rows">
         {t.skills.categories.map((cat) => {
           const sorted = [...cat.items].sort((a, b) => b.level - a.level)
           const groups = TIERS.map((tier, i) => ({

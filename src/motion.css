@@ -1,0 +1,113 @@
+/* Line motion: rules draw themselves from left to right and content slides in
+   behind them. hooks/useReveal.ts sets data-in when an element is in view; the
+   `motion` class is missing for visitors who prefer reduced motion, and then
+   everything below simply shows its finished state. */
+
+/* Rules are drawn as pseudo-elements so they can grow. */
+.draw-top,
+.draw-bottom,
+.draw-rows > * {
+  position: relative;
+}
+.draw-top::before,
+.draw-bottom::after,
+.draw-rows > *::before,
+.draw-rows > *:last-child::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--line, var(--color-border));
+  transform-origin: left;
+}
+.draw-top::before,
+.draw-rows > *::before {
+  top: 0;
+}
+.draw-bottom::after,
+.draw-rows > *:last-child::after {
+  bottom: 0;
+}
+/* Under a heading that already has its own rule. */
+.draw-rows-joined > *:first-child::before {
+  content: none;
+}
+
+.motion :is(.draw-top, .draw-rows > *)::before,
+.motion :is(.draw-bottom, .draw-rows > *:last-child)::after {
+  transition: transform 0.9s linear var(--wait, 0ms);
+}
+.motion :is(.draw-top, .draw-rows > *):not([data-in])::before,
+.motion :is(.draw-bottom, .draw-rows > *:last-child):not([data-in])::after {
+  transform: scaleX(0);
+}
+
+/* Row content follows its rule. */
+.motion .draw-rows > * > * {
+  transition:
+    opacity 0.45s linear calc(var(--wait, 0ms) + 120ms),
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait, 0ms) + 120ms);
+}
+.motion .draw-rows > *:not([data-in]) > * {
+  opacity: 0;
+  translate: -1rem 0;
+}
+
+.motion .reveal {
+  transition:
+    opacity 0.45s linear var(--wait, 0ms),
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--wait, 0ms);
+}
+.motion .reveal:not([data-in]) {
+  opacity: 0;
+  translate: -1.5rem 0;
+}
+
+/* Pictures are uncovered from left to right. */
+.motion .wipe > * {
+  transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.2, 1) var(--wait, 0ms);
+  clip-path: inset(0);
+}
+.motion .wipe:not([data-in]) > * {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Underlines that draw on hover and for the current page. */
+.line-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.25s linear;
+}
+.line-link:hover,
+.group:hover .line-link {
+  background-size: 100% 1px;
+}
+.nav-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+[aria-current] > .nav-line {
+  transform: none;
+}
+
+/* Reading progress along the top edge, where the browser supports it. */
+.progress-line {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progress-line {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--color-sakura-500);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

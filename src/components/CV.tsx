@@ -16,19 +16,21 @@ export default function CV() {
 
   return (
     <Section id="cv" title={t.cv.title} jp={t.cv.jp} desc={t.cv.summary} tone="soft">
-      <div className="flex flex-col gap-5 border-y border-border py-6 md:flex-row md:items-center md:justify-between md:gap-8">
-        <div className="min-w-0">
-          <p className="font-medium text-text">{t.cv.pdfNote}</p>
-          <p className="mt-1 text-xs leading-relaxed text-text-muted">{t.cv.fileNote}</p>
-        </div>
+      <div className="draw-rows">
+        <div className="flex flex-col gap-5 py-6 md:flex-row md:items-center md:justify-between md:gap-8">
+          <div className="min-w-0">
+            <p className="font-medium text-text">{t.cv.pdfNote}</p>
+            <p className="mt-1 text-xs leading-relaxed text-text-muted">{t.cv.fileNote}</p>
+          </div>
 
-        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          <a href={pdfHref} target="_blank" rel="noreferrer" className="btn btn-primary">
-            {t.cv.viewCta}
-          </a>
-          <a href={pdfHref} download={saveAs} className="btn btn-secondary">
-            {t.cv.downloadCta}
-          </a>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <a href={pdfHref} target="_blank" rel="noreferrer" className="btn btn-primary">
+              {t.cv.viewCta}
+            </a>
+            <a href={pdfHref} download={saveAs} className="btn btn-secondary">
+              {t.cv.downloadCta}
+            </a>
+          </div>
         </div>
       </div>
     </Section>

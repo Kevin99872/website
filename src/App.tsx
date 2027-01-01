@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { LanguageProvider } from './contexts/LanguageContext'
 import { useRoute } from './router'
+import { useReveal } from './hooks/useReveal'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -17,6 +18,7 @@ const Blog = lazy(() => import('./components/Blog'))
 
 export default function App() {
   const route = useRoute()
+  useReveal()
 
   return (
     <ThemeProvider>

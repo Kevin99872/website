@@ -21,7 +21,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
 
 const INITIAL_COUNT = 5
 
-const linkClass = 'font-medium text-sakura-600 underline-offset-4 hover:underline'
+const linkClass = 'line-link font-medium text-sakura-600'
 
 export default function Portfolio() {
   const { lang, t } = useLanguage()
@@ -41,7 +41,7 @@ export default function Portfolio() {
     <Section id="portfolio" title={t.portfolio.title} jp={t.portfolio.jp} desc={t.portfolio.desc} tone="base">
       <FeaturedWorks />
 
-      <h3 className="mt-20 mb-5 font-serif-jp text-xl font-bold text-text">{t.portfolio.moreTitle}</h3>
+      <h3 className="reveal mt-20 mb-5 font-serif-jp text-xl font-bold text-text">{t.portfolio.moreTitle}</h3>
 
       {status === 'loading' && (
         <p role="status" className="border-y border-border py-6 text-sm text-text-muted">
@@ -65,7 +65,7 @@ export default function Portfolio() {
 
       {status === 'success' && (
         <>
-          <ul id="portfolio-list" className="divide-y divide-border border-y border-border">
+          <ul id="portfolio-list" className="draw-rows">
             {visible.map((repo) => {
               const override = repoOverrides[repo.name]
               const title = override?.title[lang] ?? repo.name

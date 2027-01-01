@@ -34,7 +34,7 @@ function readChars(...dirs) {
 // Characters found only in blog posts go in separate files, which browsers
 // fetch when a post is open.
 function groups() {
-  const site = readChars('src/i18n', 'src/data', 'src/components')
+  const site = readChars('src', 'src/i18n', 'src/data', 'src/components')
   const blog = new Set([...readChars('src/content/blog')].filter((c) => !site.has(c)))
   for (let code = 32; code < 127; code++) site.add(String.fromCharCode(code))
   return { site, blog }

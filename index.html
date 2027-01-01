@@ -26,10 +26,33 @@
         var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.classList.toggle('dark', dark)
       } catch (e) {}
+
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion')
+      }
+
+      // Opening animation (src/intro.ts): once per visit, on the home page only.
+      try {
+        if (
+          location.pathname === '%BASE_URL%' &&
+          !location.hash &&
+          !sessionStorage.getItem('intro') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          sessionStorage.setItem('intro', '1')
+          document.documentElement.classList.add('intro')
+          // If the animation never starts, uncover the page anyway.
+          window.introTimer = setTimeout(function () {
+            document.documentElement.classList.remove('intro')
+          }, 9000)
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>
+    <div id="intro" aria-hidden="true"></div>
     <div id="root"></div>
+    <script type="module" src="/src/intro.ts"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

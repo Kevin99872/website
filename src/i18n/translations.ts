@@ -326,6 +326,7 @@ export const translations = {
       prev: '上一首',
       playlist: '播放清單',
       loading: '載入中…',
+      hint: '點一下頁面就會播放音樂',
     },
     theme: {
       toggleToLight: '切換為淺色主題',
@@ -656,6 +657,7 @@ export const translations = {
       prev: 'Previous track',
       playlist: 'Playlist',
       loading: 'Loading…',
+      hint: 'Click anywhere to play music',
     },
     theme: {
       toggleToLight: 'Switch to light theme',

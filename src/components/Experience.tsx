@@ -6,16 +6,16 @@ import Section from './Section'
 const INITIAL_COUNT = 8
 
 // One date column shared by the timeline and every list below, so they align.
-const ROW = 'grid gap-x-6 gap-y-1 border-b border-border sm:grid-cols-[9rem_minmax(0,1fr)]'
+const ROW = 'grid gap-x-6 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)]'
 const DATE = 'text-xs leading-6 tabular-nums text-text-muted'
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="mt-14">
-      <h3 className="border-b border-text/30 pb-3 font-serif-jp text-lg font-semibold text-text">
+      <h3 className="draw-bottom pb-3 [--line:var(--color-text-muted)] font-serif-jp text-lg font-semibold text-text">
         {title}
       </h3>
-      <ul>{children}</ul>
+      <ul className="draw-rows draw-rows-joined">{children}</ul>
     </div>
   )
 }
@@ -58,7 +58,7 @@ export default function Experience() {
       desc={t.experience.desc}
       tone="soft"
     >
-      <ol id="experience-timeline" className="border-t border-text/30">
+      <ol id="experience-timeline" className="draw-rows">
         {visible.map((item, i) => (
           <li key={i} className={`${ROW} py-6`}>
             <p className={DATE}>{item.period}</p>

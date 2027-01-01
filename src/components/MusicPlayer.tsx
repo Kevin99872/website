@@ -17,16 +17,44 @@ const YT_ENDED = 0
 const YT_BUFFERING = 3
 const VOLUME = 35
 
+// Music plays by default. Pausing it is remembered, and later visits stay quiet
+// until the visitor presses play again.
+const PREF_KEY = 'music'
+
+function musicIsOn() {
+  try {
+    return localStorage.getItem(PREF_KEY) !== 'off'
+  } catch {
+    return true
+  }
+}
+
+function rememberMusic(on: boolean) {
+  try {
+    localStorage.setItem(PREF_KEY, on ? 'on' : 'off')
+  } catch {
+    // Storage is blocked: the choice lasts for this page only.
+  }
+}
+
+/** Visitors who asked their browser to save data only get music on request. */
+function savesData() {
+  return (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true
+}
+
 export default function MusicPlayer() {
   const { t } = useLanguage()
+  const rootRef = useRef<HTMLDivElement>(null)
   const targetRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<any>(null)
   const startedRef = useRef(false)
   const failuresRef = useRef(0)
+  const playingRef = useRef(false)
+  const playRef = useRef(() => {})
   // Set when play is pressed before the YouTube player has finished loading.
   const playWhenReadyRef = useRef(false)
 
-  // The YouTube scripts are only fetched once a visitor reaches for the player.
+  // The YouTube scripts are fetched after the page has loaded, never before.
   const [wanted, setWanted] = useState(false)
   const [ready, setReady] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -34,13 +62,13 @@ export default function MusicPlayer() {
   const [muted, setMuted] = useState(true)
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
+  // The browser refused to start sound before the first click or key press.
+  const [blocked, setBlocked] = useState(false)
 
   const tracks = PLAYABLE_TRACKS
   const current = tracks[index]
 
-  // Move through the rotation; wraps around at both ends. This is the
-  // automatic path (track ended / unplayable) and never starts audio on its
-  // own — only the buttons below can do that.
+  // Move through the rotation; wraps around at both ends.
   const advance = useCallback(
     (step: number) => {
       setIndex((i) => (i + step + tracks.length) % tracks.length)
@@ -61,7 +89,7 @@ export default function MusicPlayer() {
         videoId: first.videoId,
         playerVars: {
           autoplay: 0,
-          mute: 1, // stays silent until the visitor presses play
+          mute: 1, // un-muted in markStarted
           controls: 0,
           disablekb: 1,
           modestbranding: 1,
@@ -71,6 +99,7 @@ export default function MusicPlayer() {
         events: {
           onReady: () => setReady(true),
           onStateChange: (e: any) => {
+            playingRef.current = e.data === YT_PLAYING
             setPlaying(e.data === YT_PLAYING)
             setBuffering(e.data === YT_BUFFERING)
             if (e.data === YT_PLAYING) failuresRef.current = 0
@@ -120,8 +149,6 @@ export default function MusicPlayer() {
     setMuted(false)
   }
 
-  // The first click is the user gesture browsers require for audio, so that
-  // is where the player gets un-muted.
   const markStarted = (p: any) => {
     if (startedRef.current) return
     startedRef.current = true
@@ -146,6 +173,7 @@ export default function MusicPlayer() {
   }, [index, ready, current])
 
   const requestPlay = () => {
+    rememberMusic(true)
     playWhenReadyRef.current = true
     setWanted(true)
     setBuffering(true)
@@ -158,13 +186,64 @@ export default function MusicPlayer() {
       return
     }
     if (playing) {
+      rememberMusic(false)
       p.pauseVideo()
       return
     }
+    rememberMusic(true)
     markStarted(p)
     setBuffering(true)
     p.playVideo()
   }
+
+  // --- play by default ------------------------------------------------------
+  useEffect(() => {
+    playRef.current = togglePlay
+  })
+
+  useEffect(() => {
+    if (!musicIsOn() || savesData()) return
+
+    // First try: once the page has settled, without any interaction.
+    let timer = 0
+    const autoplay = () => {
+      timer = window.setTimeout(() => {
+        playWhenReadyRef.current = true
+        setWanted(true)
+        // Loading the player would make the opening animation stutter.
+      }, document.documentElement.classList.contains('intro') ? 7000 : 1500)
+    }
+    if (document.readyState === 'complete') autoplay()
+    else window.addEventListener('load', autoplay, { once: true })
+
+    // Most browsers refuse sound until the visitor interacts, so the first
+    // click, tap or key press anywhere starts it. The player's own buttons
+    // already do what they say.
+    const events = ['click', 'touchend', 'keydown'] as const
+    const stop = () => events.forEach((name) => window.removeEventListener(name, onGesture))
+    function onGesture(e: Event) {
+      if (rootRef.current?.contains(e.target as Node)) return
+      // Keys such as Esc do not count as interaction for the browser.
+      if (navigator.userActivation && !navigator.userActivation.isActive) return
+      stop()
+      setBlocked(false)
+      if (musicIsOn() && !playingRef.current) playRef.current()
+    }
+    events.forEach((name) => window.addEventListener(name, onGesture))
+
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('load', autoplay)
+      stop()
+    }
+  }, [])
+
+  // Ready but still silent: say how to start the music.
+  useEffect(() => {
+    if (!ready || playing || buffering || !startedRef.current || navigator.userActivation?.hasBeenActive) return
+    const id = window.setTimeout(() => setBlocked(true), 1500)
+    return () => window.clearTimeout(id)
+  }, [ready, playing, buffering])
 
   // Prev / next buttons: a click counts as the gesture, so the new track plays.
   const jump = (step: number) => {
@@ -208,6 +287,7 @@ export default function MusicPlayer() {
 
   return (
     <div
+      ref={rootRef}
       className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2"
       onPointerEnter={() => setWanted(true)}
       onFocus={() => setWanted(true)}
@@ -241,6 +321,10 @@ export default function MusicPlayer() {
             ))}
           </ul>
         </div>
+      )}
+
+      {blocked && !playing && (
+        <p className="pointer-events-none rounded-md bg-text px-3 py-1.5 text-xs text-bg shadow-md">{t.music.hint}</p>
       )}
 
       <div

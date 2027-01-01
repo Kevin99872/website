@@ -1,7 +1,11 @@
+import type { CSSProperties } from 'react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { Link, sectionHref } from '../router'
 import SakuraPetals from './SakuraPetals'
 import Typewriter from './Typewriter'
+
+// Order in which the text appears after the opening animation (src/intro.css).
+const rise = (i: number) => ({ '--i': i }) as CSSProperties
 
 export default function Hero() {
   const { t, lang } = useLanguage()
@@ -27,23 +31,23 @@ export default function Hero() {
       <SakuraPetals />
 
       <div className="relative z-10 mx-auto w-full max-w-[74.5rem] px-5 pb-20 pt-28 sm:pb-24">
-        <p className="font-serif-jp text-xs tracking-[0.3em] text-[#f0c3cf]">{t.hero.greeting}</p>
-        <h1 className="mt-4 font-serif-jp text-5xl font-bold leading-tight text-white sm:text-7xl">
+        <p style={rise(0)} className="hero-rise font-serif-jp text-xs tracking-[0.3em] text-[#f0c3cf]">{t.hero.greeting}</p>
+        <h1 style={rise(1)} className="hero-rise mt-4 font-serif-jp text-5xl font-bold leading-tight text-white sm:text-7xl">
           {t.hero.name}
           <span className="mt-1 block text-lg font-normal tracking-wide text-white/70 sm:ml-4 sm:mt-0 sm:inline sm:text-2xl">
             {t.hero.nameEn}
           </span>
         </h1>
 
-        <p className="mt-6 min-h-[3.5rem] text-base text-white/90 sm:min-h-0 sm:text-lg">
+        <p style={rise(2)} className="hero-rise mt-6 min-h-[3.5rem] text-base text-white/90 sm:min-h-0 sm:text-lg">
           {t.hero.introPrefix}{' '}
           <span className="font-medium text-[#f0c3cf]">
             <Typewriter key={lang} words={t.hero.roles} />
           </span>
         </p>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">{t.hero.tagline}</p>
+        <p style={rise(3)} className="hero-rise mt-2 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">{t.hero.tagline}</p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div style={rise(4)} className="hero-rise mt-8 flex flex-wrap gap-3">
           <Link
             href={sectionHref('portfolio')}
             className="btn bg-white text-[#2d2226] hover:bg-[#f6dfe5]"

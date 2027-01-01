@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     // Extra bottom padding keeps the fixed music player off the text.
-    <footer className="border-t border-border bg-bg px-5 pt-6 pb-24">
+    <footer className="draw-top bg-bg px-5 pt-6 pb-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-1 text-xs text-text-muted sm:flex-row sm:justify-between sm:gap-6">
         <p>
           © {year} Kevin Kai. {t.footer.rights}

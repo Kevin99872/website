@@ -42,4 +42,6 @@ npm run fonts
 | 其他 GitHub 專案的中英文說明 | `src/data/repoOverrides.ts` |
 | 網站文案 | `src/i18n/translations.ts` |
 | 背景音樂 | `src/data/lofiTracks.ts` |
+| 開場動畫（長度在最上面的常數） | `src/intro.ts`；開發時用 `?intro=2400` 可定格在 2.4 秒 |
+| 各區塊的線條動畫 | `src/motion.css` |
 | 首頁主圖 | `public/images/hero.webp`（桌面）、`hero-portrait.webp`（手機），原檔是 `originals/hero-bg.png` |

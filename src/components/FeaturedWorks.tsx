@@ -15,7 +15,7 @@ function Work({ work, lead }: { work: FeaturedWork; lead: boolean }) {
         rel="noreferrer"
         tabIndex={-1}
         aria-hidden="true"
-        className="block overflow-hidden rounded-md border border-border transition-colors hover:border-sakura-400"
+        className="wipe block"
       >
         <img
           src={`${shot}-1280.webp`}
@@ -25,7 +25,7 @@ function Work({ work, lead }: { work: FeaturedWork; lead: boolean }) {
           width={1280}
           height={720}
           loading="lazy"
-          className="block h-auto w-full"
+          className="block h-auto w-full rounded-md border border-border"
         />
       </a>
 
@@ -36,7 +36,7 @@ function Work({ work, lead }: { work: FeaturedWork; lead: boolean }) {
             : 'mt-5 flex flex-1 flex-col gap-3'
         }
       >
-        <div>
+        <div className="reveal">
           <p className="flex items-center gap-2.5 text-sm font-medium text-text-muted">
             <img src={`${IMAGES}${work.icon}`} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 rounded" />
             {work.name}
@@ -50,7 +50,7 @@ function Work({ work, lead }: { work: FeaturedWork; lead: boolean }) {
           </h3>
         </div>
 
-        <div className="flex flex-1 flex-col">
+        <div className="reveal flex flex-1 flex-col">
           <p className="text-sm leading-relaxed text-text-muted">{work.description[lang]}</p>
           <p className="mt-3 mb-5 text-xs leading-relaxed text-text-muted">
             {work.platforms}
@@ -69,7 +69,7 @@ function Work({ work, lead }: { work: FeaturedWork; lead: boolean }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${work.name}: ${t.portfolio.viewRepo}`}
-              className="text-sm font-medium text-sakura-600 underline-offset-4 hover:underline"
+              className="line-link text-sm font-medium text-sakura-600"
             >
               {t.portfolio.viewRepo}
             </a>

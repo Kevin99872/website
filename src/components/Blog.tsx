@@ -37,11 +37,11 @@ export default function Blog({ slug }: { slug?: string }) {
       <article className="mx-auto max-w-2xl px-5 pt-28 pb-24 sm:pt-32" lang={post && (post.lang === 'zh' ? 'zh-Hant' : 'en')}>
         <Link
           href={blogHref()}
-          className="text-sm text-sakura-600 underline-offset-4 hover:underline"
+          className="line-link text-sm text-sakura-600"
         >
           ← {t.blog.back}
         </Link>
-        <h1 className="mt-6 font-serif-jp text-3xl leading-snug font-bold text-balance text-text sm:text-4xl">
+        <h1 className="reveal mt-6 font-serif-jp text-3xl leading-snug font-bold text-balance text-text sm:text-4xl">
           {title}
         </h1>
         {post && (
@@ -60,15 +60,15 @@ export default function Blog({ slug }: { slug?: string }) {
   return (
     <div className="mx-auto max-w-[74.5rem] px-5 pt-28 pb-24 sm:pt-32">
       <header>
-        <p className="font-serif-jp text-xs tracking-[0.25em] text-sakura-600">{t.blog.jp}</p>
-        <h1 className="mt-2 font-serif-jp text-3xl font-bold text-text sm:text-4xl">{title}</h1>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-text-muted">{t.blog.desc}</p>
+        <p className="reveal font-serif-jp text-xs tracking-[0.25em] text-sakura-600">{t.blog.jp}</p>
+        <h1 className="reveal mt-2 font-serif-jp text-3xl font-bold text-text sm:text-4xl">{title}</h1>
+        <p className="reveal mt-3 max-w-md text-sm leading-relaxed text-text-muted">{t.blog.desc}</p>
       </header>
 
       {posts.length === 0 ? (
         <p className="mt-12 border-y border-border py-6 text-sm text-text-muted">{t.blog.empty}</p>
       ) : (
-        <ul className="mt-12 divide-y divide-border border-y border-border">
+        <ul className="draw-rows mt-12">
           {posts.map((p) => (
             <li key={p.slug}>
               <Link

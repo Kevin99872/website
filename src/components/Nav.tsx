@@ -56,6 +56,7 @@ export default function Nav({ onHome }: { onHome: boolean }) {
         overHero ? 'border-transparent bg-transparent' : 'border-border bg-bg/95 backdrop-blur-sm'
       }`}
     >
+      <div className="progress-line" aria-hidden="true" />
       <nav className="mx-auto flex h-14 max-w-[74.5rem] items-center justify-between px-5">
         <Link
           href={sectionHref('home')}
@@ -75,17 +76,18 @@ export default function Nav({ onHome }: { onHome: boolean }) {
               <Link
                 href={itemHref(id)}
                 aria-current={active === id ? 'true' : undefined}
-                className={`flex items-center border-b-2 pt-0.5 text-sm transition-colors ${
-                  active === id
-                    ? overHero
-                      ? 'border-white text-white'
-                      : 'border-sakura-600 text-text'
-                    : overHero
-                      ? 'border-transparent text-white/75 hover:text-white'
-                      : 'border-transparent text-text-muted hover:text-text'
+                className={`relative flex items-center pt-0.5 text-sm transition-colors ${
+                  overHero
+                    ? active === id
+                      ? 'text-white'
+                      : 'text-white/75 hover:text-white'
+                    : active === id
+                      ? 'text-text'
+                      : 'text-text-muted hover:text-text'
                 }`}
               >
                 {t.nav[id]}
+                <span className={`nav-line absolute inset-x-0 bottom-0 h-0.5 ${overHero ? 'bg-white' : 'bg-sakura-600'}`} />
               </Link>
             </li>
           ))}

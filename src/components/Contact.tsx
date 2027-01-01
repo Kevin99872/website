@@ -23,7 +23,7 @@ export default function Contact() {
 
   return (
     <Section id="contact" title={t.contact.title} jp={t.contact.jp} desc={t.contact.desc} tone="base">
-      <dl className="divide-y divide-border border-y border-border text-sm">
+      <dl className="draw-rows text-sm">
         <div className={ROW}>
           <dt className="text-text-muted">{t.contact.emailCta}</dt>
           <dd>
