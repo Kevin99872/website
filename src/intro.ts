@@ -278,20 +278,32 @@ function play(box: HTMLElement) {
   hint.textContent = lang.startsWith('zh') ? '點一下跳過' : 'Click to skip'
   box.append(canvas, hint)
 
+  const small = Math.min(innerWidth, innerHeight) < 600
   growTree()
-  const lit = [cluster('#fff3f4', '#f3b6c6', '#f6d3db'), cluster('#fde8ec', '#eda6ba', '#f0c0cc'), cluster('#f8d0da', '#df86a1', '#e29fb3')]
-  const shaded = [cluster('#e9b3c2', '#cf7c96', '#cf8fa4'), cluster('#dd9fb2', '#bd6a86', '#bf7c94')]
+  // A phone shows the crown so small that half the flowers, drawn larger, fill it.
+  const flowers = small ? blooms.filter((_, i) => i % 2).map((b) => ({ ...b, size: b.size * 1.28 })) : blooms
+
+  // Pictures are painted one per frame while there is only a sprout to draw.
+  const lit: HTMLCanvasElement[] = []
+  const shaded: HTMLCanvasElement[] = []
+  const near: HTMLCanvasElement[] = []
+  const closeUp = (edge: string, heart: string) => near.push(picture(small ? 400 : 560, (k) => flower(k, edge, heart, true)))
+  const toPaint = [
+    () => lit.push(cluster('#fff3f4', '#f3b6c6', '#f6d3db')),
+    () => lit.push(cluster('#fde8ec', '#eda6ba', '#f0c0cc')),
+    () => lit.push(cluster('#f8d0da', '#df86a1', '#e29fb3')),
+    () => shaded.push(cluster('#e9b3c2', '#cf7c96', '#cf8fa4')),
+    () => shaded.push(cluster('#dd9fb2', '#bd6a86', '#bf7c94')),
+    () => closeUp('#fdeef1', '#ee9fb5'),
+    () => closeUp('#fadde4', '#e487a1'),
+    () => closeUp('#fff8f8', '#f4bccb'),
+  ]
   const bud = picture(24, (k) => {
     k.fillStyle = '#d2587c'
     k.beginPath()
     k.ellipse(0, 0, 0.55, 0.9, 0, 0, 7)
     k.fill()
   })
-  const near = [
-    picture(560, (k) => flower(k, '#fdeef1', '#ee9fb5', true)),
-    picture(560, (k) => flower(k, '#fadde4', '#e487a1', true)),
-    picture(560, (k) => flower(k, '#fff8f8', '#f4bccb', true)),
-  ]
   const marks = Array.from({ length: 26 }, () => [between(0.1, 0.95), between(-0.7, 0.45), between(0.18, 0.5)])
   const carpet = Array.from({ length: 190 }, () => {
     const a = between(0, Math.PI * 2)
@@ -314,10 +326,12 @@ function play(box: HTMLElement) {
   let width = 0
   let height = 0
   let ratio = 1
+  let portrait: HTMLCanvasElement | null = null // the finished tree
   const resize = () => {
     ratio = Math.min(devicePixelRatio || 1, 1.5)
     width = innerWidth
     height = innerHeight
+    portrait = null
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
   }
@@ -369,7 +383,7 @@ function play(box: HTMLElement) {
   }
 
   function drawBlooms(k: CanvasRenderingContext2D, age: number, behind: boolean, view: [number, number, number, number]) {
-    for (const f of blooms) {
+    for (const f of flowers) {
       if (f.behind !== behind || f.at > f.branch.grown) continue
       const [bx, by] = pointOn(f.branch, f.at)
       const x = bx + f.dx
@@ -404,55 +418,19 @@ function play(box: HTMLElement) {
     k.globalAlpha = 1
   }
 
-  function draw(time: number) {
-    const k = c!
-    const age = ramp(time, 0, GROW)
-    const inward = ramp(time, GROW + HOLD, GROW + HOLD + ZOOM)
-    const day = smooth(ramp(age, 0.05, 0.85))
-    k.setTransform(ratio, 0, 0, ratio, 0, 0)
-
-    const sky = k.createLinearGradient(0, 0, 0, height)
-    sky.addColorStop(0, mix([20, 14, 24], [70, 62, 98], day))
-    sky.addColorStop(0.5, mix([34, 22, 34], [158, 112, 138], day))
-    sky.addColorStop(0.82, mix([58, 34, 42], [240, 178, 158], day))
-    sky.addColorStop(1, mix([30, 20, 24], [200, 130, 120], day))
-    k.fillStyle = sky
-    k.fillRect(0, 0, width, height)
-
-    // The camera starts at the sprout, backs away as the tree grows, then dives.
-    const fit = Math.min((width * 0.96) / 1.36, (height * 0.76) / 0.95)
-    const back = Math.exp(lerp(Math.log(5.5), 0, smooth(ramp(age, 0.02, 0.6))))
-    const dive = Math.pow(inward, 1.7)
-    const scale = fit * back * Math.exp(dive * Math.log(26))
-    const focus = [0.03, -0.66]
-    const ease = smooth(ramp(inward, 0, 0.55))
-    const ground = height * 0.84
-    const fx = lerp(width / 2 + focus[0] * fit * back, width / 2, ease)
-    const fy = lerp(ground + focus[1] * fit * back, height / 2, ease)
-    const ox = inward > 0 ? fx - focus[0] * scale : width / 2
-    const oy = inward > 0 ? fy - focus[1] * scale : ground
-
-    k.save()
-    k.translate(ox, oy)
-    k.scale(scale, scale)
+  function drawTree(k: CanvasRenderingContext2D, age: number, view: [number, number, number, number]) {
     k.lineCap = 'round'
     k.lineJoin = 'round'
-    const view: [number, number, number, number] = [-ox / scale - 0.1, -oy / scale - 0.1, (width - ox) / scale + 0.1, (height - oy) / scale + 0.1]
-
-    k.fillStyle = mix([26, 19, 22], [74, 56, 62], day)
-    k.beginPath()
-    k.ellipse(0, 3.01, 7, 3.01, 0, 0, 7)
-    k.fill()
     const bloomed = ramp(age, 0.84, 1)
-    k.fillStyle = `rgb(250 214 223 / ${0.75 * bloomed})`
     if (bloomed > 0) {
+      k.fillStyle = `rgb(250 214 223 / ${0.75 * bloomed})`
+      k.beginPath()
       for (const [x, y, r] of carpet) {
-        k.beginPath()
-        k.ellipse(x, y, r, r * 0.45, 0, 0, 7)
-        k.fill()
+        k.moveTo(x + r, y)
+        k.ellipse(x, y, r, r * 0.45, 0, 0, Math.PI * 2)
       }
+      k.fill()
     }
-
     placeBranches(age)
     drawBlooms(k, age, true, view)
     for (let i = branches.length - 1; i >= 0; i--) drawBranch(k, branches[i], age)
@@ -483,7 +461,60 @@ function play(box: HTMLElement) {
     }
 
     drawBlooms(k, age, false, view)
+  }
 
+  // Once in full bloom the tree no longer changes, so the zoom scales a picture
+  // of it instead of drawing every branch and flower again.
+  const FRAME = { left: -0.86, top: -1.12, width: 1.72, height: 1.24 }
+  function paintPortrait(fit: number) {
+    const scale = Math.min(fit * ratio * (small ? 1.6 : 2), 2600 / FRAME.width)
+    const image = document.createElement('canvas')
+    image.width = Math.ceil(FRAME.width * scale)
+    image.height = Math.ceil(FRAME.height * scale)
+    const k = image.getContext('2d')!
+    k.scale(scale, scale)
+    k.translate(-FRAME.left, -FRAME.top)
+    drawTree(k, 1, [-9, -9, 9, 9])
+    return image
+  }
+
+  function drawWorld(k: CanvasRenderingContext2D, time: number, age: number, inward: number) {
+    const day = smooth(ramp(age, 0.05, 0.85))
+
+    const sky = k.createLinearGradient(0, 0, 0, height)
+    sky.addColorStop(0, mix([20, 14, 24], [70, 62, 98], day))
+    sky.addColorStop(0.5, mix([34, 22, 34], [158, 112, 138], day))
+    sky.addColorStop(0.82, mix([58, 34, 42], [240, 178, 158], day))
+    sky.addColorStop(1, mix([30, 20, 24], [200, 130, 120], day))
+    k.fillStyle = sky
+    k.fillRect(0, 0, width, height)
+
+    // The camera starts at the sprout, backs away as the tree grows, then dives.
+    const fit = Math.min((width * 0.96) / 1.36, (height * 0.76) / 0.95)
+    const back = Math.exp(lerp(Math.log(5.5), 0, smooth(ramp(age, 0.02, 0.6))))
+    const dive = Math.pow(inward, 1.7)
+    const scale = fit * back * Math.exp(dive * Math.log(26))
+    const focus = [0.03, -0.66]
+    const ease = smooth(ramp(inward, 0, 0.55))
+    const ground = height * 0.84
+    const fx = lerp(width / 2 + focus[0] * fit * back, width / 2, ease)
+    const fy = lerp(ground + focus[1] * fit * back, height / 2, ease)
+    const ox = inward > 0 ? fx - focus[0] * scale : width / 2
+    const oy = inward > 0 ? fy - focus[1] * scale : ground
+
+    k.save()
+    k.translate(ox, oy)
+    k.scale(scale, scale)
+    const view: [number, number, number, number] = [-ox / scale - 0.1, -oy / scale - 0.1, (width - ox) / scale + 0.1, (height - oy) / scale + 0.1]
+
+    k.fillStyle = mix([26, 19, 22], [74, 56, 62], day)
+    k.beginPath()
+    k.ellipse(0, 3.01, 7, 3.01, 0, 0, 7)
+    k.fill()
+    if (age < 1) drawTree(k, age, view)
+    else k.drawImage((portrait ??= paintPortrait(fit)), FRAME.left, FRAME.top, FRAME.width, FRAME.height)
+
+    const bloomed = ramp(age, 0.84, 1)
     if (bloomed > 0) {
       const t = (time - GROW * 0.84) / 1000
       for (const [x, y, speed, phase, size] of petals) {
@@ -500,9 +531,17 @@ function play(box: HTMLElement) {
       }
     }
     k.restore()
+  }
+
+  function draw(time: number) {
+    const k = c!
+    const age = ramp(time, 0, GROW)
+    const inward = ramp(time, GROW + HOLD, GROW + HOLD + ZOOM)
+    k.setTransform(ratio, 0, 0, ratio, 0, 0)
 
     // Inside the crown: keep flying past rings of flowers.
     const inside = smooth(ramp(inward, 0.3, 0.62))
+    if (inside < 1) drawWorld(k, time, age, inward)
     if (inside > 0) {
       const haze = k.createRadialGradient(width / 2, height / 2, 0, width / 2, height / 2, Math.hypot(width, height) / 2)
       haze.addColorStop(0, `rgb(255 240 242 / ${inside})`)
@@ -539,6 +578,7 @@ function play(box: HTMLElement) {
     const still = new URLSearchParams(location.search).get('intro')
     if (still) {
       clearTimeout(window.introTimer)
+      for (const paint of toPaint) paint()
       draw(Number(still))
       return
     }
@@ -569,6 +609,7 @@ function play(box: HTMLElement) {
     // A busy moment pauses the growth instead of skipping part of it.
     if (last) time += Math.min(now - last, 50)
     last = now
+    toPaint.shift()?.()
     draw(time)
     hint.hidden = time > GROW + HOLD
     if (time >= FADE_AT) leave()

@@ -40,6 +40,11 @@
   opacity: 0.75;
 }
 
+/* Nobody sees these yet. */
+.intro .petals * {
+  animation-play-state: paused !important;
+}
+
 .intro .hero-rise {
   opacity: 0;
 }

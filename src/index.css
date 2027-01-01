@@ -279,3 +279,9 @@ body {
   border-color: var(--color-border);
   margin-block: 2.5rem;
 }
+
+/* Off-screen sections wait for their layout on a fresh visit (lazyLayout.ts). */
+.lazy .lazy-section:not([data-ready]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}

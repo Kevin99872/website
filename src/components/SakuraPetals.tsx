@@ -31,7 +31,7 @@ export default function SakuraPetals() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
+      className="petals pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
       aria-hidden="true"
     >
       {petals.map((p) => (

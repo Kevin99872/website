@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { layOutNow } from './lazyLayout'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -29,6 +30,7 @@ function subscribe(listener: () => void) {
 let scrollOnRender = true
 
 function scrollToHash(behavior: ScrollBehavior) {
+  layOutNow()
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
   if (target) target.scrollIntoView({ behavior })
   else window.scrollTo({ top: 0, behavior })

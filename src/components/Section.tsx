@@ -15,7 +15,7 @@ export default function Section({ id, title, jp, desc, tone = 'base', children }
   return (
     <section
       id={id}
-      className={`draw-top px-5 py-20 sm:py-24 ${tone === 'soft' ? 'bg-bg-soft' : 'bg-bg'}`}
+      className={`lazy-section draw-top px-5 py-20 sm:py-24 ${tone === 'soft' ? 'bg-bg-soft' : 'bg-bg'}`}
     >
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
         <header className="lg:sticky lg:top-24 lg:self-start">

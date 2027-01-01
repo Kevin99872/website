@@ -27,6 +27,12 @@
         document.documentElement.classList.toggle('dark', dark)
       } catch (e) {}
 
+      // src/lazyLayout.ts. Reloads and links to a section need real heights at once.
+      var visit = performance.getEntriesByType('navigation')[0]
+      if (!location.hash && visit && visit.type === 'navigate') {
+        document.documentElement.classList.add('lazy')
+      }
+
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('motion')
       }
