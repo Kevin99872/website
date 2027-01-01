@@ -8,9 +8,10 @@
     "dev": "vite",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
-    "build": "tsc -b && vite build",
-    "build:cf": "tsc -b && vite build --mode cloudflare",
+    "build": "node scripts/fonts.mjs --check && tsc -b && vite build",
+    "build:cf": "node scripts/fonts.mjs --check && tsc -b && vite build --mode cloudflare",
     "deploy:cf": "npm run build:cf && wrangler deploy",
+    "fonts": "node scripts/fonts.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

@@ -15,7 +15,7 @@ export default function CV() {
   const pdfHref = `${import.meta.env.BASE_URL}cv/${file}`
 
   return (
-    <Section id="cv" title={t.cv.title} jp={t.cv.jp} desc={t.cv.summary} tone="base">
+    <Section id="cv" title={t.cv.title} jp={t.cv.jp} desc={t.cv.summary} tone="soft">
       <div className="flex flex-col gap-5 border-y border-border py-6 md:flex-row md:items-center md:justify-between md:gap-8">
         <div className="min-w-0">
           <p className="font-medium text-text">{t.cv.pdfNote}</p>

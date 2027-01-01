@@ -203,6 +203,9 @@ export default function MusicPlayer() {
 
   if (!current) return null
 
+  // On phones, keep the idle player small so it covers less of the page.
+  const extra = playing || buffering || open ? 'grid' : 'hidden sm:grid'
+
   return (
     <div
       className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2"
@@ -248,7 +251,7 @@ export default function MusicPlayer() {
         <button
           onClick={() => jump(-1)}
           aria-label={t.music.prev}
-          className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
+          className={`${extra} h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50`}
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
             <path d="M7 6h2v12H7zM20 6v12L11 12z" />
@@ -303,7 +306,7 @@ export default function MusicPlayer() {
         <button
           onClick={() => jump(1)}
           aria-label={t.music.next}
-          className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
+          className={`${extra} h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50`}
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
             <path d="M15 6h2v12h-2zM4 6v12l9-6z" />
@@ -314,7 +317,7 @@ export default function MusicPlayer() {
           onClick={toggleMute}
           disabled={!ready}
           aria-label={muted ? t.music.unmute : t.music.mute}
-          className="grid h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50"
+          className={`${extra} h-8 w-8 place-items-center rounded text-text-muted transition-colors hover:text-sakura-600 disabled:opacity-50`}
         >
           {muted ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4">

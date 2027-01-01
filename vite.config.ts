@@ -10,4 +10,6 @@ import blog from './vite-plugin-blog.ts'
 export default defineConfig(({ mode }) => ({
   base: mode === 'cloudflare' ? '/' : '/website/',
   plugins: [react(), tailwindcss(), blog()],
+  // Fonts stay separate files: inlined ones would load on every page, used or not.
+  build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) },
 }))

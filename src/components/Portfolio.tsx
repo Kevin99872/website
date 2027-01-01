@@ -38,7 +38,7 @@ export default function Portfolio() {
     : { zh: `顯示全部 ${ordered.length} 個專案`, en: `Show all ${ordered.length} projects` }[lang]
 
   return (
-    <Section id="portfolio" title={t.portfolio.title} jp={t.portfolio.jp} desc={t.portfolio.desc} tone="soft">
+    <Section id="portfolio" title={t.portfolio.title} jp={t.portfolio.jp} desc={t.portfolio.desc} tone="base">
       <FeaturedWorks />
 
       <h3 className="mt-20 mb-5 font-serif-jp text-xl font-bold text-text">{t.portfolio.moreTitle}</h3>

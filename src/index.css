@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -77,6 +78,8 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans-jp);
+  /* Sans ships in 400 and 500 only; use 500 for bold rather than a smeared fake. */
+  font-synthesis-weight: none;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
@@ -122,8 +125,8 @@ body {
 }
 
 @keyframes sway {
-  0%, 100% { margin-left: 0; }
-  50% { margin-left: var(--drift, 40px); }
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--drift, 40px)); }
 }
 
 @keyframes blink-cursor {

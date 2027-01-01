@@ -9,7 +9,6 @@ interface Petal {
   drift: number
   swayDuration: number
   opacity: number
-  hue: number
 }
 
 const PETAL_COUNT = 9
@@ -24,7 +23,6 @@ function makePetals(): Petal[] {
     drift: (Math.random() - 0.5) * 160,
     swayDuration: 3 + Math.random() * 3,
     opacity: 0.5 + Math.random() * 0.4,
-    hue: Math.random() > 0.5 ? 0 : 8,
   }))
 }
 
@@ -55,7 +53,6 @@ export default function SakuraPetals() {
             style={{
               background: `linear-gradient(135deg, var(--color-sakura-200), var(--color-sakura-400))`,
               borderRadius: '0% 70% 0% 70%',
-              filter: `hue-rotate(${p.hue}deg)`,
               animation: `sway ${p.swayDuration}s ease-in-out infinite`,
             }}
           />

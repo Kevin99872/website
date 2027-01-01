@@ -22,7 +22,7 @@ export const translations = {
       greeting: 'ようこそ',
       name: '周于凱',
       nameEn: 'Kevin Kai',
-      tagline: '一位熱愛生活的軟體工程師,喜歡體驗各式各樣的生活',
+      tagline: '一位熱愛生活的軟體工程師，喜歡體驗各式各樣的生活',
       introPrefix: '你好，我叫 kevin_kai，我是一位',
       roles: ['大學生', '全端工程師', '後端工程師', 'DevOps 工程師', '設備維護工程師', '自由工作者','熱愛生活的工程師'],
       cta: '探索作品集',
@@ -32,13 +32,13 @@ export const translations = {
       title: '關於我',
       jp: '私について',
       quote:
-        '我是一位……啥都做的學生,因實際環境而讓自我強制提升的大學生,從啥都不會倒成為專案Leader,一個純粹運氣好的人.',
+        '我是一位……啥都做的學生，因實際環境而讓自我強制提升的大學生，從啥都不會倒成為專案Leader，一個純粹運氣好的人。',
       paragraphs: [
-        '從國中剛滿15歲開始立即投入職場,因熱愛電腦等資訊類產品,下定決心學習所有知識來讓自己開心,不靠家裡零用錢,靠自己努力賺取想要的東西。',
+        '從國中剛滿15歲開始立即投入職場，因熱愛電腦等資訊類產品，下定決心學習所有知識來讓自己開心，不靠家裡零用錢，靠自己努力賺取想要的東西。',
         '目前就讀國立雲林科技大學資訊管理系，主修人工智慧專長，同時在實驗室進行機器學習與資料分析相關研究。',
         '在就學階段中，已經累積了多項證照與競賽獲獎經驗，並且在專案管理與團隊合作上也有一定的實戰經驗。',
-        '在接案市場中已經完成超過200+案例,單案件價位高達10萬元左右,累積了豐富的軟體開發與硬體維修經驗，並且在專案管理與團隊合作上也有一定的實戰經驗。',
-        '秉持著萬物能用就用不浪費,只要有維修機會都會嘗試進行設備維修物盡其用以此達到環保及高資源利用率,並且在維修過程中也能學習到更多的知識與技能。',
+        '在接案市場中已經完成超過 200 件案例，單案件價位高達10萬元左右，累積了豐富的軟體開發與硬體維修經驗，並且在專案管理與團隊合作上也有一定的實戰經驗。',
+        '秉持著萬物能用就用不浪費，只要有維修機會都會嘗試進行設備維修物盡其用以此達到環保及高資源利用率，並且在維修過程中也能學習到更多的知識與技能。',
         '在實驗室中，參與了多個研究項目，並在其中發揮了重要的作用，包括資料分析、模型開發和專案管理等。',
         '在學習過程中，積極參與各種活動和項目，不斷提升自己的專業能力和團隊合作精神。',
         '在個人發展上，不斷追求新的挑戰和學習機會，以提升自己的綜合能力。',
@@ -52,7 +52,7 @@ export const translations = {
     cv: {
       title: 'CV',
       jp: '履歴書',
-      summary: '完整學歷、證照與競賽經歷請見下方「經歷背景」章節；這裡提供可直接檢視或下載的 PDF 履歷。',
+      summary: '完整學歷、證照與競賽經歷請見「經歷背景」章節；這裡提供可直接檢視或下載的 PDF 履歷。',
       pdfNote: '點擊查看完整 PDF 履歷，或下載保存到本機。',
       viewCta: '查看 PDF 履歷',
       downloadCta: '下載 PDF',
@@ -104,7 +104,7 @@ export const translations = {
           period: '2026.10',
           title: 'CRM系統製作&長期維護',
           org: '外包接案',
-          desc: '為客戶製作CRM系統，並提供長期維護服務,其中包含架構設計,資料庫設計,以及使用者介面設計等等相關功能開發及專業級維護。',
+          desc: '為客戶製作CRM系統，並提供長期維護服務，其中包含架構設計、資料庫設計，以及使用者介面設計等等相關功能開發及專業級維護。',
         },
         {
           period: '2026.09',
@@ -116,7 +116,7 @@ export const translations = {
           period: '2026.05',
           title: 'EZCS - AI 智能程式考照練習系統',
           org: '個人專案',
-          desc: '系統設計與開發至落地,使用C#與.NET Framework等語言組合開發,整合資料庫與使用者介面,提供考照練習與模擬測驗功能,從AI問達到高度可擴展性題庫,並提供即時成績分析與報告生成。',
+          desc: '系統設計與開發至落地，使用 C# 與 Avalonia 開發，整合資料庫與使用者介面，提供考照練習與模擬測驗功能，從 AI 問答到高度可擴展的題庫，並提供即時成績分析與報告生成。',
         },
         {
           period: '2026.05',
@@ -126,21 +126,21 @@ export const translations = {
         },
         {
           period: '2026.05',
-          title: 'EZMCP - 簡易搭建屬於你的MCP',
+          title: 'EZmcp-Server - 簡易搭建屬於你的MCP',
           org: '個人專案',
-          desc: '讓使用者可以透過UI/CLI快速搭建屬於自己的MCP,並且提供自動化安裝與設定功能,讓使用者可以快速上手。',
+          desc: '讓使用者可以透過UI/CLI快速搭建屬於自己的MCP，並且提供自動化安裝與設定功能，讓使用者可以快速上手。',
         },
         {
           period: '2026.04',
-          title: 'KVIST-----虛擬聲卡卡拉OK',
+          title: 'KTISV - 虛擬聲卡卡拉OK',
           org: '個人專案',
-          desc: '專案製作與開發，使用 C# 與 .NET Framework 開發虛擬聲卡軟體，並整合音效處理與卡拉OK功能。',
+          desc: '專案製作與開發，使用 C#、Avalonia 與 Python 開發虛擬聲卡軟體，並整合音效處理與卡拉OK功能。',
         },
         {
           period: '2026.03 — 至今',
           title: '產學專案Leader',
           org: '國立雲林科技大學',
-          desc: '負責專案管理及人員調配,透過彈性分析讓組員做最適合自己的工作,必要時會給予建議及協助,並且負責專案進度控管,確保專案能夠按時完成。',
+          desc: '負責專案管理及人員調配，透過彈性分析讓組員做最適合自己的工作，必要時會給予建議及協助，並且負責專案進度控管，確保專案能夠按時完成。',
         },
         {
           period: '2024.12',
@@ -182,7 +182,7 @@ export const translations = {
           period: '2023 — 至今',
           title: '實驗室行政核銷助理',
           org: '國立雲林科技大學',
-          desc: '負責幫忙進行實驗室的各項行政流程,並處理校務形成與實驗室內部所需的行政流程(核銷,購置設備,專案申請等)。',
+          desc: '負責幫忙進行實驗室的各項行政流程，並處理校務形成與實驗室內部所需的行政流程（核銷、購置設備、專案申請等）。',
         },
         {
           period: '2023.04',
@@ -213,7 +213,7 @@ export const translations = {
     skills: {
       title: '技能樹',
       jp: 'スキルツリー',
-      desc: '保持不斷的進化,直至最後綻放的櫻花樹,每一朵花都是一項技能。',
+      desc: '保持不斷的進化，直至最後綻放的櫻花樹，每一朵花都是一項技能。',
       categories: [
         {
           name: '程式語言',
@@ -361,27 +361,28 @@ export const translations = {
       title: 'About Me',
       jp: '私について',
       quote:
-        "I'm... a student who does a bit of everything — doesn't want to work, yet always ends up overtime, and still thinks he's just winging it.",
+        "I'm... a student who does a bit of everything. Circumstances pushed me to level up, and I went from knowing nothing to leading projects. Honestly, I just got lucky.",
       paragraphs: [
         'From the age of 15, I immediately entered the workforce due to my love for computers and information technology products. I was determined to learn all the knowledge to make myself happy, not relying on pocket money from home, but earning what I wanted through my own efforts.',
         'Currently studying at National Yunlin University of Science and Technology, majoring in Information Management with a specialization in Artificial Intelligence, while also conducting research related to machine learning and data analysis in the lab.',
         'During my academic journey, I have accumulated multiple certifications and competition awards, gaining practical experience in project management and teamwork.',
-        'In the freelance market, I have completed over 200 cases, with each case valued at around 100,000 TWD, accumulating rich experience in software development and hardware maintenance, as well as in project management and team collaboration.',
+        'In the freelance market, I have completed over 200 cases, with single projects worth up to around 100,000 TWD, accumulating rich experience in software development and hardware maintenance, as well as in project management and team collaboration.',
+        'I believe in using things for as long as they work. Whenever something can be repaired, I try to repair it, which cuts waste and teaches me something new each time.',
         'In the laboratory, I have participated in multiple research projects and played a significant role in them, including data analysis, model development, and project management.',
         'During my learning process, I have actively participated in various activities and projects, continuously improving my professional skills and team collaboration spirit.',
         'In terms of personal development, I continuously pursue new challenges and learning opportunities to enhance my overall capabilities.',
         'I like to try everything: software development, hardware repair, project management, tutoring — if it is a challenge, I want to give it a shot.',
       ],
       traitsTitle: 'Personality Keywords',
-      traits: ['Kind', 'Gentle', 'Courageous', 'Opportunistic', 'Quiet'],
+      traits: ['Kind', 'Gentle', 'Courageous', 'Opportunistic', 'Highly focused', 'Strong leader'],
       levelLabel: 'Self Assessment',
-      level: 'Medium',
+      level: 'Between mid-level and senior',
     },
     cv: {
       title: 'CV',
       jp: '履歴書',
       summary:
-        'Full education, certifications, and competition history now live under "Experience & Background" below — this is a direct link to a viewable / downloadable PDF resume.',
+        'Full education, certifications, and competition history are listed under "Experience & Background". This is a direct link to a viewable / downloadable PDF resume.',
       pdfNote: 'Click to view the full PDF resume, or download it to keep a copy.',
       viewCta: 'View PDF Resume',
       downloadCta: 'Download PDF',
@@ -445,7 +446,7 @@ export const translations = {
           period: '2026.05',
           title: 'EZCS - AI-Powered Programming Certification Practice System',
           org: 'Personal Project',
-          desc: 'Designed and developed a system using C# and .NET Framework, integrating database and user interface, providing exam practice and simulation features, with AI-driven question bank and real-time performance analysis.',
+          desc: 'Designed and developed a system using C# and Avalonia, integrating database and user interface, providing exam practice and simulation features, with AI-driven question bank and real-time performance analysis.',
         },
         {
           period: '2026.05',
@@ -455,15 +456,15 @@ export const translations = {
         },
         {
           period: '2026.05',
-          title: 'EZMCP - Build Your Own MCP with Ease',
+          title: 'EZmcp-Server - Build Your Own MCP with Ease',
           org: 'Personal Project',
           desc: 'Lets users quickly set up their own MCP through a UI or CLI, with automated installation and configuration so they can get started right away.',
         },
         {
           period: '2026.04',
-          title: 'KVIST----- Virtual Sound Card Karaoke',
+          title: 'KTISV - Virtual Sound Card Karaoke',
           org: 'Personal Project',
-          desc: 'Designed and developed a virtual sound card software using C# and .NET Framework, integrating audio processing and karaoke features.',
+          desc: 'Designed and developed virtual sound card software using C#, Avalonia and Python, integrating audio processing and karaoke features.',
         },
         {
           period: '2026.03 — Present',

@@ -5,16 +5,25 @@ import Typewriter from './Typewriter'
 
 export default function Hero() {
   const { t, lang } = useLanguage()
+  const images = `${import.meta.env.BASE_URL}images/`
 
   return (
     <section id="home" className="relative flex min-h-[92svh] items-end overflow-hidden bg-[#1c1417]">
-      <img
-        src={`${import.meta.env.BASE_URL}images/hero.webp`}
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {/* index.html preloads these two files; keep the media queries in step. */}
+      <picture>
+        <source media="(max-width: 640px) and (orientation: portrait)" srcSet={`${images}hero-portrait.webp`} />
+        <img
+          src={`${images}hero.webp`}
+          alt=""
+          width={1920}
+          height={1027}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+      {/* Keeps the navigation readable over the bright blossoms. */}
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 to-transparent" />
       <SakuraPetals />
 
       <div className="relative z-10 mx-auto w-full max-w-[74.5rem] px-5 pb-20 pt-28 sm:pb-24">

@@ -4,7 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { blogHref, Link, sectionHref } from '../router'
 import Logo from './Logo'
 
-const SECTIONS = ['home', 'about', 'cv', 'experience', 'skills', 'portfolio', 'contact'] as const
+const SECTIONS = ['home', 'about', 'portfolio', 'experience', 'skills', 'cv', 'contact'] as const
 const ITEMS = [...SECTIONS, 'blog'] as const
 
 const itemHref = (id: (typeof ITEMS)[number]) => (id === 'blog' ? blogHref() : sectionHref(id))
@@ -92,7 +92,7 @@ export default function Nav({ onHome }: { onHome: boolean }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <button onClick={toggleLang} aria-label="Toggle language" className={`h-8 ${control}`}>
+          <button onClick={toggleLang} aria-label={lang === 'zh' ? 'EN: switch to English' : '中文：切換為中文'} className={`h-8 ${control}`}>
             {lang === 'zh' ? 'EN' : '中文'}
           </button>
 

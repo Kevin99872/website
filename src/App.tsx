@@ -26,10 +26,10 @@ export default function App() {
           <main>
             <Hero />
             <About />
-            <CV />
+            <Portfolio />
             <Experience />
             <Skills />
-            <Portfolio />
+            <CV />
             <Contact />
           </main>
         ) : (
